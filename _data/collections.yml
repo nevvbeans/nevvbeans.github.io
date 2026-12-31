@@ -1,0 +1,12 @@
+- name: 技术笔记
+  url: /archive/tech/
+  image: code
+  icon: tech
+- name: 生活随笔
+  url: /archive/life/
+  image: train
+  icon: life
+- name: 成长记录
+  url: /archive/growth/
+  image: desk
+  icon: growth

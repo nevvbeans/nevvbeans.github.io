@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="reader post">
+  <a class="more" href="/archive/">←&nbsp; 文章归档</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta">
+    <span>{{ site.author }}</span>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+    {% for group in site.data.collections %}{% if page.categories contains group.name %}
+      <a href="{{ group.url }}">{{ group.name }}</a>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <nav class="neighbors" aria-label="相邻文章">
+    {% if page.previous %}<a href="{{ page.previous.url | escape }}">← {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | escape }}">{{ page.next.title | escape }} →</a>{% endif %}
+  </nav>
+</article>

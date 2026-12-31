@@ -1,0 +1,24 @@
+title: 山海之间
+author: new beans
+description: 记录技术、生活，和慢慢成长的自己。
+url: https://nevvbeans.github.io
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /posts/:year/:month/:day/:title/
+markdown: kramdown
+theme: null
+future: false
+show_drafts: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      category: 生活随笔
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

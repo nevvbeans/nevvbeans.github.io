@@ -1,0 +1,6 @@
+<a class="entry" href="{{ entry.url | escape }}">
+  <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y.%m.%d" }}</time>
+  <span>{{ entry.title | escape }}</span>
+  <small>{{ entry.categories | first | escape }}</small>
+  {% include icon.html name="diagonal" %}
+</a>

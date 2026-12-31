@@ -1,0 +1,39 @@
+---
+layout: default
+nav: home
+---
+<section class="hero" aria-labelledby="blog-title">
+  <img src="/assets/images/landscape.webp" class="scene" width="2060" height="763" alt="" fetchpriority="high">
+  <div class="starlight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap intro">
+    <div class="eyebrow" lang="en"><span class="spark"></span>Personal Journal</div>
+    <h1 id="blog-title">{{ site.title }}</h1>
+    <p>{{ site.description }}</p>
+  </div>
+  <a href="#collections" class="scroll" aria-label="浏览文集">{% include icon.html name="down" %}</a>
+</section>
+
+<div class="wrap shelf">
+  <section id="collections" aria-labelledby="collection-title">
+    <div class="section-head">
+      <h2 id="collection-title">{% include icon.html name="book" %}我的文集</h2>
+      <a class="more" href="/archive/">全部归档 {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="collections">
+      {% for group in site.data.collections %}
+        <a href="{{ group.url }}" class="collection">
+          <img src="/assets/images/{{ group.image }}.webp" alt="">
+          <span class="cover-title">{{ group.name }}</span>
+          <span class="launch">{% include icon.html name="diagonal" %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if site.posts.size > 0 %}
+    <section class="latest" aria-labelledby="recent-title">
+      <div class="section-head"><h2 id="recent-title">最近更新</h2></div>
+      {% for entry in site.posts limit:5 %}{% include row.html %}{% endfor %}
+    </section>
+  {% endif %}
+</div>
