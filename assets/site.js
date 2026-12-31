@@ -5,7 +5,7 @@ const updateButton = () => {
   const label = dark ? '切换浅色模式' : '切换深色模式';
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1525' : '#faf9f5';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#211e1b' : '#fff8e9';
 };
 themeButton.hidden = false;
 updateButton();
@@ -14,6 +14,18 @@ themeButton.addEventListener('click', () => {
   updateButton();
   try { localStorage.setItem('journal-theme', root.dataset.theme); } catch {}
 });
+
+const sprite = document.querySelector('.sprite');
+if (sprite) {
+  const orange = sprite.querySelector('.orange');
+  const pink = sprite.querySelector('.pink');
+  sprite.disabled = false;
+  sprite.addEventListener('click', () => {
+    orange.hidden = !orange.hidden;
+    pink.hidden = !orange.hidden;
+    sprite.setAttribute('aria-label', orange.hidden ? '切换到橘子豆' : '切换到桃粉豆');
+  });
+}
 
 const search = document.querySelector('.search');
 if (search) {

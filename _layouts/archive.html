@@ -6,8 +6,7 @@ layout: default
   {% assign entries = entries | where_exp: "item", "item.categories contains page.topic" %}
 {% endif %}
 <section class="reader archive" aria-labelledby="archive-title">
-  <div class="eyebrow" lang="en"><span class="spark"></span>Archive</div>
-  <h1 id="archive-title">文章归档</h1>
+  <h1 id="archive-title">归档</h1>
   <nav class="filters" aria-label="按分类查看">
     <a href="/archive/" {% unless page.topic %}aria-current="page"{% endunless %}>全部</a>
     {% for group in site.data.collections %}
@@ -18,19 +17,15 @@ layout: default
   </nav>
   {% if entries.size == 0 %}
     <div class="empty">
-      <svg width="148" height="84" viewBox="0 0 148 84" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 61h136M21 61l35-42 35 42M71 37l17-19 39 43M41 37l12-5 5 7 7-9M79 28l6 3 5-3 8 2M32 68h44m7 0h29M54 75h39"/>
-        <circle cx="113" cy="17" r="8" fill="currentColor" stroke="none"/>
-        <path d="M23 16v8m-4-4h8m40-15v6m-3-3h6"/>
-      </svg>
-      <p>{% if page.topic %}「{{ page.topic }}」里还没有文章。{% else %}这里还没有文章。{% endif %}</p>
-      <a class="more" href="/about/">关于这个博客 {% include icon.html name="arrow" %}</a>
+      <img src="/assets/images/mandarin-round.webp" width="112" height="112" alt="">
+      <p>{% if page.topic == '播客' %}还没有发布播客。{% elsif page.topic %}还没有{{ page.topic }}。{% else %}这里还没有内容。{% endif %}</p>
+      <a class="more" href="/">返回首页 {% include icon.html name="arrow" %}</a>
     </div>
   {% else %}
-    <div class="search" hidden>
+    <label class="search" hidden>
       {% include icon.html name="search" %}
-      <input type="search" aria-label="按标题搜索" placeholder="搜索文章标题" autocomplete="off">
-    </div>
+      <input type="search" aria-label="按标题搜索" placeholder="搜索标题" autocomplete="off">
+    </label>
     <div class="results">
       {% for entry in entries %}{% include row.html %}{% endfor %}
       <p class="no-match" role="status" hidden>没有匹配的标题，换个词试试。</p>

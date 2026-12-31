@@ -1,6 +1,6 @@
-title: 山海之间
+title: 随手记
 author: new beans
-description: 记录技术、生活，和慢慢成长的自己。
+description: 学习记录与播客
 url: https://nevvbeans.github.io
 baseurl: ""
 lang: zh-CN
@@ -16,7 +16,7 @@ defaults:
       type: posts
     values:
       layout: post
-      category: 生活随笔
+      category: 学习记录
 exclude:
   - README.md
   - Gemfile
