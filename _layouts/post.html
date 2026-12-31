@@ -10,9 +10,6 @@ layout: default
       <a href="{{ group.url }}">{{ group.name }}</a>
     {% endif %}{% endfor %}
   </div>
-  {% if page.categories contains '播客' and page.audio and page.audio != empty %}
-    <audio controls preload="none" src="{{ page.audio | escape }}" aria-label="{{ page.title | escape }}"></audio>
-  {% endif %}
   <div class="prose">{{ content }}</div>
   <nav class="neighbors" aria-label="相邻文章">
     {% if page.previous %}<a href="{{ page.previous.url | escape }}">← {{ page.previous.title | escape }}</a>{% endif %}

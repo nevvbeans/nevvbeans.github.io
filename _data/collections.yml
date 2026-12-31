@@ -1,6 +1,6 @@
 - name: 学习记录
   url: /archive/learning/
   icon: book
-- name: 播客
-  url: /archive/podcast/
-  icon: mic
+- name: 博客
+  url: /archive/blog/
+  icon: pen

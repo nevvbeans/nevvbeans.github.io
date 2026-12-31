@@ -18,7 +18,7 @@ layout: default
   {% if entries.size == 0 %}
     <div class="empty">
       <img src="/assets/images/mandarin-round.webp" width="112" height="112" alt="">
-      <p>{% if page.topic == '播客' %}还没有发布播客。{% elsif page.topic %}还没有{{ page.topic }}。{% else %}这里还没有内容。{% endif %}</p>
+      <p>{% if page.topic == '学习记录' %}还没有学习记录。{% else %}这里还没有文章。{% endif %}</p>
       <a class="more" href="/">返回首页 {% include icon.html name="arrow" %}</a>
     </div>
   {% else %}
