@@ -2,7 +2,8 @@ zh:
   code: zh-CN
   switch_code: en
   switch_label: English
-  switch_short: EN
+  switch_short: en
+  language: 语言
   home: 随手记首页
   skip: 跳到正文
   nav: 主导航
@@ -44,7 +45,8 @@ en:
   code: en
   switch_code: zh-CN
   switch_label: 中文
-  switch_short: 中文
+  switch_short: 中
+  language: Language
   title: Jottings
   description: A personal blog and learning notes by new beans.
   home: Jottings home

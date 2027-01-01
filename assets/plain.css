@@ -31,7 +31,7 @@
 .plain-bar, .plain-bar nav, .plain-meta { display: flex; align-items: center }
 .plain-bar { width: var(--plain-width); margin-inline: auto; min-height: 63px; justify-content: space-between }
 .plain-bar nav { margin-left: auto; gap: 24px }
-.plain-bar .language { margin-left: 24px; padding: 8px 0; color: var(--accent) }
+.plain-bar .languages { margin-left: 24px }
 .plain-bar nav a { padding: 8px 0; font-size: 16px }
 .plain-name { font-size: 26px; font-weight: 400; letter-spacing: -.035em; white-space: nowrap }
 .plain-name small { font-size: 13px; letter-spacing: .025em; color: var(--quiet) }
@@ -67,7 +67,7 @@
   .plain-bar { flex-wrap: wrap; gap: 0 16px; padding-block: 7px }
   .plain-name { font-size: 22px }
   .plain-bar nav { gap: 15px }
-  .plain-bar .language { margin-left: 0; font-size: 14px }
+  .plain-bar .languages { margin-left: 0; font-size: 14px }
   .plain-bar nav a { font-size: 14px }
   .plain-list, [data-view=v2] .reader { margin-block: 28px 55px }
   .plain-list h1 { font-size: 24px; margin-bottom: 20px }

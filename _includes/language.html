@@ -1,7 +1,10 @@
 {% if other_url %}
-  <a class="language" lang="{{ ui.switch_code }}" hreflang="{{ ui.switch_code }}"
-     href="{{ other_url | escape }}{% if include.plain and shared_view %}?view=v2{% endif %}"
-     aria-label="{{ ui.switch_label }}" title="{{ ui.switch_label }}">
-    <span>{{ ui.switch_label }}</span><span class="short">{{ ui.switch_short }}</span>
-  </a>
+  {% capture alternate %}<a class="language" lang="{{ ui.switch_code }}" hreflang="{{ ui.switch_code }}"
+    href="{{ other_url | escape }}{% if include.plain and shared_view %}?view=v2{% endif %}"
+    aria-label="{{ ui.switch_label }}" title="{{ ui.switch_label }}">{{ ui.switch_short }}</a>{% endcapture %}
+  <span class="languages" role="group" aria-label="{{ ui.language }}">
+    {% if page.lang == 'en' %}{{ alternate }}{% else %}<span aria-current="true" title="中文">中</span>{% endif %}
+    <span aria-hidden="true">/</span>
+    {% if page.lang == 'en' %}<span aria-current="true" title="English">en</span>{% else %}{{ alternate }}{% endif %}
+  </span>
 {% endif %}
