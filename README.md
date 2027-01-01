@@ -1,6 +1,6 @@
 # [随手记](https://nevvbeans.github.io/)
 
-new beans 的个人博客。使用 GitHub Pages 和 Jekyll 构建。
+new beans 的个人博客。使用 GitHub Pages 和 Jekyll 构建。[English home](https://nevvbeans.github.io/en/) · [Minimal view](https://nevvbeans.github.io/en/v2/)
 
 ## 写一篇文章
 
@@ -19,9 +19,18 @@ category: 学习记录
 
 这是公开仓库，文件和提交记录公开可见。请将私人草稿保留在仓库以外。
 
+## 给文章加英文版
+
+把译文放在 [`_english`](_english) 目录，使用与中文原文相同的文件名。若手动指定发文时间或 `slug`，中英文也要一致。示例见[中文原文](_posts/2027-01-01-two-views.md)与[英文译文](_english/2027-01-01-two-views.md)。
+
+- 翻译标题和正文。两份文件的 `category` 都填写同一个中文分类名，英文页面会显示为 Learning Notes 或 Blog。
+- 英文站内链接加上 `/en` 前缀，例如 `/en/v2/`。访问同一篇文章的另一种排版时可以用 `{{ page.url }}?view=v2`。
+- 只有存在对应译文时，文章页才显示语言切换链接。中英文分别有自己的归档和 [Atom 订阅源](https://nevvbeans.github.io/en/feed.xml)。
+- 导航、搜索、关于页和分类的中英文文案集中在 [`_data/ui.yml`](_data/ui.yml)。
+
 ## 两种排版，一份文章
 
-[插画版](https://nevvbeans.github.io/)和[极简版 V2](https://nevvbeans.github.io/v2/)共用 `_posts`。V2 的[博客](https://nevvbeans.github.io/v2/blog/)和[学习记录](https://nevvbeans.github.io/v2/learning/)按分类显示文章。在文章地址后加上 `?view=v2` 可以直接分享极简版正文。
+[插画版](https://nevvbeans.github.io/)和[极简版 V2](https://nevvbeans.github.io/v2/)按语言共用同一份文章，每种语言只写一遍。V2 的[博客](https://nevvbeans.github.io/v2/blog/)和[学习记录](https://nevvbeans.github.io/v2/learning/)按分类显示文章。在文章地址后加上 `?view=v2` 可以直接分享极简版正文。
 
 每次改版，在「学习记录」里写下为什么改、改了哪里、从中学到了什么，并附上可以对照的链接。文件头使用 `category: 学习记录` 和 `tags: [网站改版]`。第一篇示例是[《给博客加一个极简版》](_posts/2027-01-01-two-views.md)。
 

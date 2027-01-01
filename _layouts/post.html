@@ -1,18 +1,19 @@
 ---
 layout: default
 ---
+{% include locale.html %}
 <article class="reader post">
-  <a class="more back" href="/archive/" data-plain-href="/v2/">←&nbsp; 全部文章</a>
+  <a class="more back" href="{{ base }}/archive/" data-plain-href="{{ base }}/v2/">←&nbsp; {{ ui.all_posts }}</a>
   <h1>{{ page.title | escape }}</h1>
   <div class="meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui.date }}</time>
     {% for group in site.data.collections %}{% if page.categories contains group.name %}
-      <a href="{{ group.url }}" data-plain-href="{{ group.plain_url }}">{{ group.name }}</a>
+      <a href="{{ base }}{{ group.url }}" data-plain-href="{{ base }}{{ group.plain_url }}">{{ ui.topics[group.name] | default: group.name }}</a>
     {% endif %}{% endfor %}
   </div>
   <div class="prose">{{ content }}</div>
   {% if page.previous or page.next %}
-  <nav class="neighbors" aria-label="相邻文章">
+  <nav class="neighbors" aria-label="{{ ui.neighbors }}">
     {% if page.previous %}<a href="{{ page.previous.url | escape }}" data-plain-href="{{ page.previous.url | escape }}?view=v2">← {{ page.previous.title | escape }}</a>{% endif %}
     {% if page.next %}<a href="{{ page.next.url | escape }}" data-plain-href="{{ page.next.url | escape }}?view=v2">{{ page.next.title | escape }} →</a>{% endif %}
   </nav>

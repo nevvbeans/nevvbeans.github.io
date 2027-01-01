@@ -7,7 +7,7 @@ if (root.dataset.view === 'v2') {
 const themeButton = document.querySelector('.switch');
 const updateButton = () => {
   const dark = root.dataset.theme === 'dark';
-  const label = dark ? '切换浅色模式' : '切换深色模式';
+  const label = dark ? themeButton.dataset.light : themeButton.dataset.dark;
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
@@ -28,7 +28,7 @@ if (sprite) {
   sprite.addEventListener('click', () => {
     orange.hidden = !orange.hidden;
     pink.hidden = !orange.hidden;
-    sprite.setAttribute('aria-label', orange.hidden ? '切换到橘子豆' : '切换到桃粉豆');
+    sprite.setAttribute('aria-label', orange.hidden ? sprite.dataset.orange : sprite.dataset.peach);
   });
 }
 

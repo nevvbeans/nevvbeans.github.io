@@ -1,0 +1,12 @@
+{%- if page.lang == "en" -%}
+  {%- assign ui = site.data.ui.en -%}
+  {%- assign base = "/en" -%}
+  {%- assign entries = site.english | sort | reverse -%}
+  {%- assign other_url = page.url | remove_first: "/en" -%}
+{%- else -%}
+  {%- assign ui = site.data.ui.zh -%}
+  {%- assign base = "" -%}
+  {%- assign entries = site.posts -%}
+  {%- assign other_url = page.url | prepend: "/en" -%}
+{%- endif -%}
+{%- assign site_name = ui.title | default: site.title -%}

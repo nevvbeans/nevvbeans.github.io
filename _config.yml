@@ -10,7 +10,22 @@ markdown: kramdown
 theme: null
 future: false
 show_drafts: false
+collections:
+  english:
+    output: true
+    permalink: /en/posts/:year/:month/:day/:title/
 defaults:
+  - scope:
+      path: "en"
+    values:
+      lang: en
+  - scope:
+      path: ""
+      type: english
+    values:
+      layout: post
+      lang: en
+      category: 学习记录
   - scope:
       path: ""
       type: posts

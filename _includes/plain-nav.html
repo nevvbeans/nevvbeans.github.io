@@ -1,16 +1,17 @@
 <header class="plain-header">
   <div class="plain-bar">
-    <a class="plain-name" href="/v2/" {% if page.url == "/v2/" %}aria-current="page"{% endif %}>{{ site.title }} <small>V2</small></a>
-    <nav aria-label="极简版导航">
+    <a class="plain-name" href="{{ base }}/v2/" {% if page.layout == "plain-list" and page.topic == nil %}aria-current="page"{% endif %}>{{ site_name }} <small>V2</small></a>
+    <nav aria-label="{{ ui.plain_nav }}">
       {% for group in site.data.collections reversed %}
-        <a href="{{ group.plain_url }}" {% if page.topic == group.name %}aria-current="page"{% endif %}>{{ group.name }}</a>
+        <a href="{{ base }}{{ group.plain_url }}" {% if page.topic == group.name %}aria-current="page"{% endif %}>{{ ui.topics[group.name] | default: group.name }}</a>
       {% endfor %}
-      <a href="/about/?view=v2" {% if page.nav == "about" %}aria-current="page"{% endif %}>关于</a>
-      {% if page.layout == "post" or page.nav == "about" %}
-        <a href="{{ page.url | escape }}" class="to-original">插画版</a>
+      <a href="{{ base }}/about/?view=v2" {% if page.nav == "about" %}aria-current="page"{% endif %}>{{ ui.about }}</a>
+      {% if shared_view %}
+        <a href="{{ page.url | escape }}" class="to-original">{{ ui.illustrated }}</a>
       {% else %}
-        <a href="/" class="to-original">插画版</a>
+        <a href="{{ base }}/" class="to-original">{{ ui.illustrated }}</a>
       {% endif %}
     </nav>
+    {% include language.html plain="true" %}
   </div>
 </header>

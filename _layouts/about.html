@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% include locale.html %}
+<article class="reader about">
+  <img src="/assets/images/peach.webp" alt="" width="148" height="148">
+  <h1>{{ ui.about_title }}</h1>
+  <p>{{ ui.intro }}</p>
+  <a class="more" href="{{ base }}/archive/" data-plain-href="{{ base }}/v2/">{{ ui.browse }} {% include icon.html name="arrow" %}</a>
+</article>

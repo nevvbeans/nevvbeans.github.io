@@ -30,7 +30,8 @@
 .plain-header { border-top: 5px solid #424242; border-bottom: 1px solid var(--rule) }
 .plain-bar, .plain-bar nav, .plain-meta { display: flex; align-items: center }
 .plain-bar { width: var(--plain-width); margin-inline: auto; min-height: 63px; justify-content: space-between }
-.plain-bar nav { gap: 24px }
+.plain-bar nav { margin-left: auto; gap: 24px }
+.plain-bar .language { margin-left: 24px; padding: 8px 0; color: var(--accent) }
 .plain-bar nav a { padding: 8px 0; font-size: 16px }
 .plain-name { font-size: 26px; font-weight: 400; letter-spacing: -.035em; white-space: nowrap }
 .plain-name small { font-size: 13px; letter-spacing: .025em; color: var(--quiet) }
@@ -66,6 +67,7 @@
   .plain-bar { flex-wrap: wrap; gap: 0 16px; padding-block: 7px }
   .plain-name { font-size: 22px }
   .plain-bar nav { gap: 15px }
+  .plain-bar .language { margin-left: 0; font-size: 14px }
   .plain-bar nav a { font-size: 14px }
   .plain-list, [data-view=v2] .reader { margin-block: 28px 55px }
   .plain-list h1 { font-size: 24px; margin-bottom: 20px }
@@ -74,9 +76,11 @@
   [data-view=v2] .footer { gap: 6px }
   [data-view=v2] .footer a, [data-view=v2] .footer span { font-size: 12px }
 }
+@media (max-width: 590px) {
+  .plain-bar nav { order: 1; flex-basis: 100%; margin: 0; gap: 22px }
+}
 @media (max-width:385px) {
   .plain-bar nav { gap: 11px }
-  .plain-name small { display: none }
   .plain-bar nav a { font-size: 13px }
   [data-view=v2] .footer .icon { width: 13px }
 }

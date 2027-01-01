@@ -1,4 +1,4 @@
-<a class="brand" href="/" aria-label="{{ site.title }}首页">
+<a class="brand" href="{{ base }}/" aria-label="{{ ui.home }}">
   <img src="/assets/mark.svg?v=2" alt="" width="46" height="46">
-  {% if page.nav == "home" %}<h1>{{ site.title }}</h1>{% else %}<span>{{ site.title }}</span>{% endif %}
+  {% if page.nav == "home" %}<h1>{{ site_name }}</h1>{% else %}<span>{{ site_name }}</span>{% endif %}
 </a>

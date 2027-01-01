@@ -1,34 +1,34 @@
 ---
 layout: default
 ---
-{% assign entries = site.posts %}
+{% include locale.html %}
 {% if page.topic %}
   {% assign entries = entries | where_exp: "item", "item.categories contains page.topic" %}
 {% endif %}
 <section class="reader archive" aria-labelledby="archive-title">
-  <h1 id="archive-title">归档</h1>
-  <nav class="filters" aria-label="按分类查看">
-    <a href="/archive/" {% unless page.topic %}aria-current="page"{% endunless %}>全部</a>
+  <h1 id="archive-title">{{ ui.archive }}</h1>
+  <nav class="filters" aria-label="{{ ui.filter }}">
+    <a href="{{ base }}/archive/" {% unless page.topic %}aria-current="page"{% endunless %}>{{ ui.all }}</a>
     {% for group in site.data.collections %}
-      <a href="{{ group.url }}" {% if page.topic == group.name %}aria-current="page"{% endif %}>
-        {% include icon.html name=group.icon %}{{ group.name }}
+      <a href="{{ base }}{{ group.url }}" {% if page.topic == group.name %}aria-current="page"{% endif %}>
+        {% include icon.html name=group.icon %}{{ ui.topics[group.name] | default: group.name }}
       </a>
     {% endfor %}
   </nav>
   {% if entries.size == 0 %}
     <div class="empty">
       <img src="/assets/images/mandarin-round.webp" width="112" height="112" alt="">
-      <p>{% if page.topic == '学习记录' %}还没有学习记录。{% else %}这里还没有文章。{% endif %}</p>
-      <a class="more" href="/">返回首页 {% include icon.html name="arrow" %}</a>
+      <p>{% if page.topic == '学习记录' %}{{ ui.no_notes }}{% else %}{{ ui.empty }}{% endif %}</p>
+      <a class="more" href="{{ base }}/">{{ ui.go_home }} {% include icon.html name="arrow" %}</a>
     </div>
   {% else %}
     <label class="search" hidden>
       {% include icon.html name="search" %}
-      <input type="search" aria-label="按标题搜索" placeholder="搜索标题" autocomplete="off">
+      <input type="search" aria-label="{{ ui.search_hint }}" placeholder="{{ ui.search }}" autocomplete="off">
     </label>
     <div class="results">
       {% for entry in entries %}{% include row.html %}{% endfor %}
-      <p class="no-match" role="status" hidden>没有匹配的标题，换个词试试。</p>
+      <p class="no-match" role="status" hidden>{{ ui.no_match }}</p>
     </div>
   {% endif %}
 </section>

@@ -1,0 +1,89 @@
+zh:
+  code: zh-CN
+  switch_code: en
+  switch_label: English
+  switch_short: EN
+  home: 随手记首页
+  skip: 跳到正文
+  nav: 主导航
+  plain_nav: 极简版导航
+  github: GitHub 个人主页
+  archive: 归档
+  about: 关于
+  minimal: 极简版
+  minimal_hint: 切换到极简版 V2
+  illustrated: 插画版
+  dark: 切换深色模式
+  light: 切换浅色模式
+  subscribe: 订阅更新
+  atom: 订阅 Atom 更新
+  sprite: 点击切换小精灵
+  peach: 切换到桃粉豆
+  orange: 切换到橘子豆
+  peach_alt: 粉色的豆芽小精灵
+  orange_alt: 橘色的豆芽小精灵
+  categories: 文集
+  recent: 最近更新
+  filter: 按分类查看
+  all: 全部
+  all_posts: 全部文章
+  empty: 这里还没有文章。
+  no_notes: 还没有学习记录。
+  go_home: 返回首页
+  search: 搜索标题
+  search_hint: 按标题搜索
+  no_match: 没有匹配的标题，换个词试试。
+  neighbors: 相邻文章
+  about_title: 关于随手记
+  intro: 这里是我的个人博客。我想把新学到的东西和还没想明白的问题都写下来，过些年再翻回来，看看自己的想法是怎么变的。
+  browse: 浏览归档
+  missing: 找不到这一页
+  date: "%Y.%m.%d"
+  long_date: "%Y 年 %-m 月 %-d 日"
+en:
+  code: en
+  switch_code: zh-CN
+  switch_label: 中文
+  switch_short: 中文
+  title: Jottings
+  description: A personal blog and learning notes by new beans.
+  home: Jottings home
+  skip: Skip to content
+  nav: Main navigation
+  plain_nav: Minimal view navigation
+  github: GitHub profile
+  archive: Archive
+  about: About
+  minimal: Minimal
+  minimal_hint: Switch to the minimal view (V2)
+  illustrated: Illustrated
+  dark: Switch to dark mode
+  light: Switch to light mode
+  subscribe: Subscribe
+  atom: Subscribe via Atom
+  sprite: Change the bean’s color
+  peach: Switch to the pink bean
+  orange: Switch to the orange bean
+  peach_alt: A little pink bean with a sprout
+  orange_alt: A little orange bean with a sprout
+  categories: Categories
+  topics:
+    学习记录: Learning Notes
+    博客: Blog
+  recent: Latest posts
+  filter: Filter by category
+  all: All
+  all_posts: All posts
+  empty: No posts yet.
+  no_notes: No learning notes yet.
+  go_home: Back home
+  search: Search titles
+  search_hint: Search by title
+  no_match: No titles match. Try another word.
+  neighbors: Previous and next posts
+  about_title: About Jottings
+  intro: This is my personal blog. I write down what I’m learning and the questions I’m still working through. In a few years, I’d like to look back and see how my thinking has changed.
+  browse: Browse the archive
+  missing: Page not found
+  date: "%b %-d, %Y"
+  long_date: "%B %-d, %Y"
