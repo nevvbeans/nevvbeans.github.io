@@ -1,0 +1,56 @@
+- zh: 从图片开始
+  en: Starting with images
+  chapters:
+    - id: "01"
+      zh: 只看四个像素，能分清手写的 0 和 1 吗？
+      en: Can four pixels tell a handwritten 0 from a 1?
+      topic: [图片分类, Classification]
+    - id: "02"
+      zh: 给一张新图找个邻居，认出 0 到 9
+      en: Reading all ten digits by finding the closest match
+      topic: [最近邻, Nearest neighbors]
+    - id: "03"
+      zh: 准确率 98.6%，剩下五张错在哪儿？
+      en: 98.6% accuracy. What went wrong on the other five?
+      topic: [模型评估, Evaluation]
+- zh: 模型是怎么学的
+  en: How a model learns
+  chapters:
+    - id: "04"
+      zh: 送三公里的外卖要多久？
+      en: How long does a three-kilometer delivery take?
+      topic: [线性回归, Linear regression]
+    - id: "05"
+      zh: 一次调多少，才能让预测更准？
+      en: How big a step should I take?
+      topic: [梯度下降, Gradient descent]
+    - id: "06"
+      zh: 神经网络能赢过最近邻吗？
+      en: Can a neural network beat nearest neighbors?
+      topic: [神经网络, Neural networks]
+- zh: 让程序自己试错
+  en: Learning by trial and error
+  chapters:
+    - id: "07"
+      zh: 机器人得了高分，为什么没送到货？
+      en: A high score and an undelivered parcel
+      topic: [强化学习, Reinforcement learning]
+    - id: "08"
+      zh: 换一张地图，它还会走吗？
+      en: What happens if I change the map?
+      topic: [游戏智能体, Game agents]
+- zh: 顺路试试
+  en: Detours
+  chapters:
+    - id: "A"
+      zh: 把答案藏起来，看看笔迹能分成几组
+      en: Grouping handwriting without labels
+      topic: [聚类, Clustering]
+    - id: "B"
+      zh: 用六部电影决定今晚看什么
+      en: Picking tonight’s film from six past choices
+      topic: [推荐系统, Recommendations]
+    - id: "C"
+      zh: 同时跑一千个机器人会快多少？
+      en: How fast can a thousand robots run together?
+      topic: [并行环境, Parallel environments]

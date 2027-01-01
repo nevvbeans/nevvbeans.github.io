@@ -2,8 +2,15 @@
 layout: default
 ---
 {% include locale.html %}
-<article class="reader post">
+<article class="reader post{% if page.series == 'ml' %} ml-lesson{% endif %}">
+  {% if page.series == 'ml' %}
+  <div class="ml-trail">
+    <a href="{{ base }}/ml/?view=v1" data-plain-href="{{ base }}/ml/">← {{ ui.ml }}</a>
+    <span>/</span> {{ page.lesson }}
+  </div>
+  {% else %}
   <a class="more back" href="{{ base }}/archive/" data-plain-href="{{ base }}/v2/">←&nbsp; {{ ui.all_posts }}</a>
+  {% endif %}
   <h1>{{ page.title | escape }}</h1>
   <div class="meta">
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui.date }}</time>
@@ -12,10 +19,12 @@ layout: default
     {% endif %}{% endfor %}
   </div>
   <div class="prose">{{ content }}</div>
-  {% if page.previous or page.next %}
+  {% if page.series == 'ml' %}
+    {% include ml-nav.html %}
+  {% elsif page.previous or page.next %}
   <nav class="neighbors" aria-label="{{ ui.neighbors }}">
-    {% if page.previous %}<a href="{{ page.previous.url | escape }}" data-plain-href="{{ page.previous.url | escape }}?view=v2">← {{ page.previous.title | escape }}</a>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | escape }}" data-plain-href="{{ page.next.url | escape }}?view=v2">{{ page.next.title | escape }} →</a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url | escape }}{% if page.previous.series == 'ml' %}?view=v1{% endif %}" data-plain-href="{{ page.previous.url | escape }}?view=v2">← {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | escape }}{% if page.next.series == 'ml' %}?view=v1{% endif %}" data-plain-href="{{ page.next.url | escape }}?view=v2">{{ page.next.title | escape }} →</a>{% endif %}
   </nav>
   {% endif %}
 </article>

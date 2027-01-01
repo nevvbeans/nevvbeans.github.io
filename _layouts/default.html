@@ -1,6 +1,6 @@
 {% include locale.html -%}
 {%- assign shared_view = false -%}
-{%- if page.layout == 'post' or page.nav == 'about' -%}
+{%- if page.layout == 'post' or page.nav == 'about' or page.series == 'ml' -%}
   {%- assign shared_view = true -%}
 {%- endif -%}
 {%- if page.layout == "post" -%}
@@ -12,7 +12,7 @@
   {%- assign other_url = translation.url -%}
 {%- endif -%}
 <!doctype html>
-<html lang="{{ ui.code }}" data-theme="light" data-view="{% if page.layout == 'plain-list' %}v2{% else %}v1{% endif %}">
+<html lang="{{ ui.code }}" data-theme="light" data-view="{% if page.layout == 'plain-list' or page.series == 'ml' %}v2{% else %}v1{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,8 @@
   <script>
     try { if (localStorage.getItem('journal-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
     {% if shared_view %}
-    if (new URLSearchParams(location.search).get('view') === 'v2') document.documentElement.dataset.view = 'v2';
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'v1' || view === 'v2') document.documentElement.dataset.view = view;
     {% endif %}
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=5">
@@ -39,6 +40,10 @@
     <link rel="stylesheet" href="/assets/plain.css?v=5">
   {% endif %}
   <script src="/assets/site.js?v=4" defer></script>
+  {% if page.series == 'ml' %}
+    <link rel="stylesheet" href="/assets/ml.css">
+    {% if page.demo == 'ink' %}<script src="/assets/ink.js" defer></script>{% endif %}
+  {% endif %}
 </head>
 <body class="{% if page.nav == 'home' %}home{% else %}inside{% endif %}">
   <a class="skip" href="#content">{{ ui.skip }}</a>

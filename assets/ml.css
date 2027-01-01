@@ -1,0 +1,50 @@
+.ml-index a, .ml-trail a, .ml-foot a { color: var(--accent) }
+.ml-parent, .ml-trail, .ml-foot { font-size: 15px }
+.ml-index .ml-parent, .ml-trail { display: block; margin-bottom: 14px }
+.ml-trail { color: var(--quiet); font-variant-numeric: tabular-nums }
+.ml-trail span { margin-inline: .35em }
+.reader.ml-index h1 { margin-bottom: .45em; font-size: clamp(28px, 4vw, 36px) }
+.ml-intro { max-width: 38em; font-size: 17px; line-height: 1.85 }
+.ml-index section { margin-top: 2.15em }
+.ml-index h2 { font-size: 1.24em; font-weight: 600; line-height: 1.6; margin: 0 0 .3em }
+.ml-index ol { margin: 0; padding: 0; list-style: none }
+.ml-index li { display: grid; grid-template-columns: 2ch 1fr auto; gap: 1.2em; padding: 14px 0; align-items: baseline; border-bottom: 1px solid var(--rule) }
+.ml-index li > div { font-size: 17px }
+.ml-index li a { font-size: 1.08em }
+.ml-index li small, .ml-index time, .ml-no { display: block; color: var(--quiet); font-size: 14px; font-variant-numeric: tabular-nums }
+.ml-index li small { margin-top: 3px }
+.ml-no { font-family: ui-monospace, Consolas, monospace }
+.ml-index li:target { background: var(--veil) }
+.ml-foot { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; margin: 42px 0 0; padding: 21px 0; color: var(--quiet); border-top: 1px solid var(--rule) }
+.ink-figure { margin: 1.4em 0; padding: 1em 0; border-block: 1px solid var(--rule); font-size: 15px; text-align: center; letter-spacing: 0; line-height: 1.5; font-variant-numeric: tabular-nums }
+.ink-key, .ink-figure figcaption { display: flex; align-items: center; gap: 12px; justify-content: center; font-size: 14px; color: var(--quiet) }
+.ink-key i { width: 88px; height: 8px; background: linear-gradient(to right,var(--paper),var(--ink)); border-radius: 3px; outline: 1px solid var(--rule) }
+.ink-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 520px; margin: 20px auto 0; gap: 20px }
+.ink-picture { text-align: center; max-width: 100%; font-size: 15px; font-variant-numeric: tabular-nums }
+.ink-grid { display: grid; position: relative; grid-template-columns: repeat(8,minmax(0,1fr)); grid-template-rows: repeat(8,minmax(0,1fr)); gap: 1px; width: min(100%,192px); aspect-ratio: 1; margin: 10px auto 9px; background: var(--rule); container-type: inline-size }
+.ink-grid > span { display: grid; place-items: center; background: var(--paper); background: color-mix(in srgb,var(--ink) calc(100% * var(--ink-level)),var(--paper)); color: var(--ink); font: 500 clamp(9px,6.6cqw,13px)/1 Arial,sans-serif; letter-spacing: 0 }
+.ink-grid .dense { color: var(--paper) }
+.ink-grid::after { position: absolute; content: ""; inset: calc(37.5% - 1px); border: 2px solid #f38029; pointer-events: none }
+.ink-mean b { font-weight: 500 }
+.ink-figure figcaption { margin-top: 19px; gap: 20px }
+.ink-figure button { font-size: 15px; border: 1px solid var(--line); border-radius: 24px; padding: 8px 15px; min-height: 42px; color: var(--ink); line-height: 1.5 }
+.ink-figure button:hover { color: var(--accent); border-color: currentColor }
+.ink-figure button span { display: inline-block; margin-left: .25em; font-size: 17px; line-height: 1 }
+.ink-quiz { margin: 1.6em 0; text-align: center; padding: 16px 0; border-block: 1px solid var(--rule) }
+.ink-quiz .ink-grid { width: min(56%,168px) }
+.ink-quiz summary { color: var(--accent); cursor: pointer; font-size: .94em; padding: 12px 0 4px }
+.ink-quiz details div { margin: 12px auto; text-align: left; max-width: 32em }
+.prose .ml-source { display: block; color: var(--quiet); font-size: 14px; line-height: 1.75; margin-top: 2.2em }
+@media(max-width: 540px) {
+  .ml-index li { gap: .1em .75em; grid-template-columns: 2ch minmax(0,1fr) }
+  .ml-index li > small, .ml-index time { grid-column: 2; margin: 0; font-size: 12px }
+  .ml-index li > div, .ml-intro { font-size: 16px }
+  .ml-index li > div small { display: none }
+  .ink-pair { gap: 12px }
+  .ink-picture, .ink-key, .ink-figure figcaption { font-size: 13px }
+  .ink-grid::after { border-width: 1.5px }
+  .ink-key i { width: 56px }
+  .ink-figure figcaption { gap: 12px }
+  .ink-figure button { font-size: 14px; padding-inline: 11px }
+  .ml-lesson .prose pre { padding: .85em; font-size: .84em }
+}

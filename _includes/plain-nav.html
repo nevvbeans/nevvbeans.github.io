@@ -7,7 +7,7 @@
       {% endfor %}
       <a href="{{ base }}/about/?view=v2" {% if page.nav == "about" %}aria-current="page"{% endif %}>{{ ui.about }}</a>
       {% if shared_view %}
-        <a href="{{ page.url | escape }}" class="to-original">{{ ui.illustrated }}</a>
+        <a href="{{ page.url | escape }}{% if page.series == 'ml' %}?view=v1{% endif %}" class="to-original">{{ ui.illustrated }}</a>
       {% else %}
         <a href="{{ base }}/" class="to-original">{{ ui.illustrated }}</a>
       {% endif %}

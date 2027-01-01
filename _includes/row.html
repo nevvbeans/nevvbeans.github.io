@@ -1,4 +1,4 @@
-<a class="entry" href="{{ entry.url | escape }}">
+<a class="entry" href="{{ entry.url | escape }}{% if entry.series == 'ml' %}?view=v1{% endif %}">
   <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: ui.date }}</time>
   <span>{{ entry.title | escape }}</span>
   {% assign category = entry.categories | first %}

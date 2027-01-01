@@ -1,4 +1,8 @@
 zh:
+  ml: 机器学习笔记
+  ml_index: 章节目录
+  forthcoming: 待写
+  next_topic: 接下来想试
   code: zh-CN
   switch_code: en
   switch_label: English
@@ -42,6 +46,10 @@ zh:
   date: "%Y.%m.%d"
   long_date: "%Y 年 %-m 月 %-d 日"
 en:
+  ml: Machine learning notes
+  ml_index: Contents
+  forthcoming: Planned
+  next_topic: Up next
   code: en
   switch_code: zh-CN
   switch_label: 中文

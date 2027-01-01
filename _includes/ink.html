@@ -1,0 +1,16 @@
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<figure id="ink-demo" class="ink-figure" aria-label="{% if en %}Compare handwriting samples{% else %}对比手写笔迹{% endif %}">
+  <div class="ink-key"><span>{% if en %}Blank{% else %}空白{% endif %} 0</span><i></i><span>16 {% if en %}Full ink{% else %}笔画最浓{% endif %}</span></div>
+  <div aria-live="polite" aria-atomic="true">
+  {% for pair in site.data.ink.pairs %}
+    <div class="ink-pair" {% unless forloop.first %}hidden{% endunless %}>
+      {% include ink-pixel.html image=pair.first digit="0" %}
+      {% include ink-pixel.html image=pair.last digit="1" %}
+    </div>
+  {% endfor %}
+  </div>
+  <figcaption hidden>
+    <span>{% if en %}Sample{% else %}训练样本{% endif %} <span data-pair>1</span> / {{ site.data.ink.pairs.size }}</span>
+    <button type="button" data-sample-next>{% if en %}Next pair{% else %}换一组笔迹{% endif %} <span aria-hidden="true">↻</span></button>
+  </figcaption>
+</figure>

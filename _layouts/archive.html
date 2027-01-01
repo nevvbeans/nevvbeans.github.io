@@ -15,6 +15,7 @@ layout: default
       </a>
     {% endfor %}
   </nav>
+  {% if page.topic == '学习记录' %}{% include ml-link.html %}{% endif %}
   {% if entries.size == 0 %}
     <div class="empty">
       <img src="/assets/images/mandarin-round.webp" width="112" height="112" alt="">

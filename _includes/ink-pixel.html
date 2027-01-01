@@ -1,0 +1,10 @@
+{%- assign central = include.image[27] | plus: include.image[28] | plus: include.image[35] | plus: include.image[36] | divided_by: 4.0 -%}
+<div class="ink-picture">
+  {% unless include.quiz %}<div class="ink-name">{% if page.lang == 'en' %}Handwritten{% else %}手写{% endif %} {{ include.digit }}</div>{% endunless %}
+  <div class="ink-grid" role="img" aria-label="{% if page.lang == 'en' %}Four central pixels{% else %}中央四格{% endif %} {{ include.image[27] }}, {{ include.image[28] }}, {{ include.image[35] }}, {{ include.image[36] }}">
+    {%- for value in include.image -%}
+      <span style="--ink-level:{{ value | divided_by: 16.0 }}"{% if value > 7 %} class="dense"{% endif %}>{% case forloop.index0 %}{% when 27,28,35,36 %}{{ value }}{% endcase %}</span>
+    {%- endfor -%}
+  </div>
+  <div class="ink-mean">{% if page.lang == 'en' %}Center mean{% else %}中央均值{% endif %} <b data-mean>{{ central }}</b></div>
+</div>

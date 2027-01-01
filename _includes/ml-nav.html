@@ -1,0 +1,20 @@
+{% assign notes = entries | where: 'series', 'ml' %}
+{% assign lang = 'zh' %}{% if page.lang == 'en' %}{% assign lang = 'en' %}{% endif %}
+{% assign found_lesson = false %}{% assign following = nil %}
+{% for part in site.data.ml %}
+  {% for chapter in part.chapters %}
+    {% if found_lesson and following == nil %}{% assign following = chapter %}{% endif %}
+    {% if chapter.id == page.lesson %}{% assign found_lesson = true %}{% endif %}
+  {% endfor %}
+{% endfor %}
+<nav class="ml-foot" aria-label="{{ ui.ml_index }}">
+  <a href="{{ base }}/ml/?view=v1" data-plain-href="{{ base }}/ml/">← {{ ui.ml_index }}</a>
+  {% if following %}
+    {% assign next_note = notes | where: 'lesson', following.id | first %}
+    {% if next_note %}
+      <a href="{{ next_note.url }}?view=v1" data-plain-href="{{ next_note.url }}">{{ following.id }} · {{ next_note.title | escape }} →</a>
+    {% else %}
+      <span>{{ ui.next_topic }} · {{ following[lang] }}</span>
+    {% endif %}
+  {% endif %}
+</nav>

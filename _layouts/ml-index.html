@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% include locale.html %}
+{% assign lang = 'zh' %}
+{% assign col = 0 %}
+{% if page.lang == 'en' %}{% assign lang = 'en' %}{% assign col = 1 %}{% endif %}
+{% assign notes = entries | where: 'series', 'ml' %}
+<article class="reader ml-index">
+  <a class="ml-parent" href="{{ base }}/archive/learning/" data-plain-href="{{ base }}/v2/learning/">← {{ ui.topics['学习记录'] | default: '学习记录' }}</a>
+  <h1>{{ page.title }}</h1>
+  <p class="ml-intro">{{ content | strip }}</p>
+  {% for part in site.data.ml %}
+    <section>
+      <h2>{{ part[lang] }}</h2>
+      <ol>
+        {% for chapter in part.chapters %}
+          {% assign note = notes | where: 'lesson', chapter.id | first %}
+          <li id="lesson-{{ chapter.id }}">
+            <span class="ml-no">{{ chapter.id }}</span>
+            <div>
+              {% if note %}
+                <a href="{{ note.url }}?view=v1" data-plain-href="{{ note.url }}">{{ note.title | escape }}</a>
+              {% else %}
+                <span>{{ chapter[lang] }}</span>
+              {% endif %}
+              <small>{{ chapter.topic[col] }}</small>
+            </div>
+            {% if note %}
+              <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: ui.date }}</time>
+            {% else %}
+              <small>{{ ui.forthcoming }}</small>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+</article>

@@ -1,6 +1,6 @@
 {% if other_url %}
   {% capture alternate %}<a class="language" lang="{{ ui.switch_code }}" hreflang="{{ ui.switch_code }}"
-    href="{{ other_url | escape }}{% if include.plain and shared_view %}?view=v2{% endif %}"
+    href="{{ other_url | escape }}{% if include.plain and shared_view %}?view=v2{% elsif page.series == 'ml' %}?view=v1{% endif %}"
     aria-label="{{ ui.switch_label }}" title="{{ ui.switch_label }}">{{ ui.switch_short }}</a>{% endcapture %}
   <span class="languages" role="group" aria-label="{{ ui.language }}">
     {% if page.lang == 'en' %}{{ alternate }}{% else %}<span aria-current="true" title="中文">中</span>{% endif %}
