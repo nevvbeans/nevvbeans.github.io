@@ -17,7 +17,7 @@ updateButton();
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   updateButton();
-  try { localStorage.setItem('journal-theme', root.dataset.theme); } catch {}
+  try { localStorage.setItem(journalThemeKey, root.dataset.theme); } catch {}
 });
 
 const sprite = document.querySelector('.sprite');

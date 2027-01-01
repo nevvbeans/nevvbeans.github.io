@@ -29,7 +29,8 @@
   <link rel="icon" href="/assets/mark.svg?v=2" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site_name }}" href="{{ base }}/feed.xml">
   <script>
-    try { if (localStorage.getItem('journal-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    const journalThemeKey = '{% if page.series == "ml" %}ml-theme{% else %}journal-theme{% endif %}';
+    try { if (localStorage.getItem(journalThemeKey) === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
     {% if shared_view %}
     const view = new URLSearchParams(location.search).get('view');
     if (view === 'v1' || view === 'v2') document.documentElement.dataset.view = view;
@@ -39,9 +40,9 @@
   {% if page.layout == 'plain-list' or shared_view %}
     <link rel="stylesheet" href="/assets/plain.css?v=5">
   {% endif %}
-  <script src="/assets/site.js?v=4" defer></script>
+  <script src="/assets/site.js?v=5" defer></script>
   {% if page.series == 'ml' %}
-    <link rel="stylesheet" href="/assets/ml.css?v=2">
+    <link rel="stylesheet" href="/assets/ml.css?v=3">
     {% if page.layout == 'ml-index' %}<script src="/assets/ml-route.js" defer></script>{% endif %}
     {% if page.demo == 'ink' %}<script src="/assets/ink.js" defer></script>{% endif %}
   {% endif %}

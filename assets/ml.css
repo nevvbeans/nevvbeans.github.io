@@ -1,4 +1,5 @@
 .ml-index a, .ml-trail a, .ml-foot a { color: var(--accent) }
+:root[data-theme=light] { color-scheme: only light }
 :root[data-view=v2][data-theme=light] { --paper: #fff }
 .ml-parent, .ml-trail, .ml-foot { font-size: 15px }
 .ml-index .ml-parent, .ml-trail { display: block; margin-bottom: 14px }
