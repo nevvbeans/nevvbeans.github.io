@@ -1,0 +1,44 @@
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<figure class="ml-orders" id="orders" aria-labelledby="order-title">
+  <figcaption id="order-title">{% if en %}One new order, two predictions{% else %}同一笔新订单，两种预测{% endif %}</figcaption>
+  <div class="order-head">
+    <span>{% if en %}New delivery{% else %}新订单距离{% endif %}</span>
+    <div class="order-tabs" role="group" aria-label="{% if en %}Distance{% else %}配送距离{% endif %}" hidden>
+      {% for km in (1..5) %}{% assign odd = km | modulo: 2 %}{% if odd == 1 %}
+      <button type="button" data-km="{{ km }}" aria-pressed="{% if km == 3 %}true{% else %}false{% endif %}">{{ km }} {% if en %}km{% else %}公里{% endif %}</button>
+      {% endif %}{% endfor %}
+    </div>
+    <span data-static-distance>3 {% if en %}km{% else %}公里{% endif %}</span>
+  </div>
+  <div class="order-hint">{% if en %}Three past deliveries over the same distance. More than 15 minutes counts as late.{% else %}同样距离的三笔旧订单。超过 15 分钟算超时。{% endif %}</div>
+  <div class="order-bars">
+    {% assign times = '12,14,22' | split: ',' %}
+    {% for t in times %}{% assign time = t | plus: 0 %}
+    <div class="order-row"{% if time > 15 %} data-late{% endif %}>
+      <span>{% if en %}Trip {{ forloop.index }}{% else %}第 {{ forloop.index }} 单{% endif %}</span>
+      <span class="order-bar" aria-hidden="true"><i style="width:{{ time | times: 100.0 | divided_by: 30 }}%"></i></span>
+      <b><span data-time>{{ time }}</span> {% if en %}min{% else %}分钟{% endif %}</b>
+      <span data-status>{% if time > 15 %}{% if en %}Late{% else %}超时{% endif %}{% else %}{% if en %}On time{% else %}准时{% endif %}{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="order-edit" hidden>
+    <label for="order-time">{% if en %}Edit trip 2{% else %}改第 2 单{% endif %}</label>
+    <input type="range" id="order-time" min="6" max="30" step="1" value="14" aria-describedby="order-tip">
+    <button type="button" data-reset>{% if en %}Reset{% else %}重置{% endif %}</button>
+  </div>
+  <div class="order-results" aria-live="polite" aria-atomic="true">
+    <div><span>{% if en %}Classification · majority{% else %}分类 · 看多数票{% endif %}</span>
+      <strong data-category>{% if en %}On time{% else %}准时{% endif %}</strong>
+      <small data-votes>{% if en %}2 of 3 on time{% else %}3 单里有 2 单准时{% endif %}</small>
+    </div>
+    <div><span>{% if en %}Regression · mean{% else %}回归 · 求平均值{% endif %}</span>
+      <strong data-estimate>16 {% if en %}min{% else %}分钟{% endif %}</strong>
+      <small data-sum>(12 + 14 + 22) ÷ 3</small>
+    </div>
+  </div>
+  <button type="button" class="order-reveal" aria-expanded="false" aria-controls="order-score" hidden>{% if en %}Check the new order{% else %}揭晓新订单的实际用时{% endif %}</button>
+  <div id="order-score" role="status" hidden></div>
+  <div class="order-hint" id="order-tip" hidden>{% if en %}At 3 km, change trip 2 from 14 to 15, then 18 minutes. Which prediction changes first?{% else %}试一试　选 3 公里，把第 2 单从 14 拖到 15，再拖到 18 分钟。哪种预测先变？{% endif %}</div>
+  <noscript>{% if en %}The new order took 17 minutes. The class was wrong. The time estimate was off by one minute.{% else %}新订单实际用了 17 分钟。分类猜错了，回归只差 1 分钟。{% endif %}</noscript>
+</figure>

@@ -17,6 +17,15 @@ layout: default
     </div>
   </div>
   {% include ml-route.html %}
+  <p class="ml-intro">
+    {% if col == 0 %}
+      前两章用带答案的例子做预测，先学分类和回归，再看模型怎样训练。第三章换成机器人从行动的奖励中学习。
+      <a href="https://github.com/nevvbeans/ml-notes">代码与概念图 ↗</a>
+    {% else %}
+      Chapters 1 and 2 use labeled examples to make predictions. Start with classification and regression, then explore training. In Chapter 3, a robot learns from rewards.
+      <a href="https://github.com/nevvbeans/ml-notes">Code and diagrams ↗</a>
+    {% endif %}
+  </p>
   <div class="ml-outline">
   {% for part in site.data.ml %}
     <section id="{{ part.key }}">

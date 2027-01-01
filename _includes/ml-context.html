@@ -1,0 +1,21 @@
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<figure class="ml-context">
+  <figcaption>{% if en %}Three ways to learn from deliveries{% else %}机器学习 · 同样是送外卖，可以怎么学？{% endif %}</figcaption>
+  <div class="ml-forks">
+    <div class="ml-here">
+      <strong>{% if en %}Supervised learning{% else %}监督学习{% endif %}</strong>
+      <span>{% if en %}Learn from known answers{% else %}向已知答案学习{% endif %}</span>
+      <small>{% if en %}Predict a delivery time{% else %}预测新订单要送多久{% endif %}</small>
+    </div>
+    <div>
+      <strong>{% if en %}Unsupervised learning{% else %}无监督学习{% endif %}</strong>
+      <span>{% if en %}Look for patterns without labels{% else %}没有标签，找出结构{% endif %}</span>
+      <small>{% if en %}Group similar orders{% else %}把相似订单分成几组{% endif %}</small>
+    </div>
+    <div>
+      <strong>{% if en %}Reinforcement learning{% else %}强化学习{% endif %}</strong>
+      <span>{% if en %}Learn from rewards for actions{% else %}根据行动的奖励学策略{% endif %}</span>
+      <small>{% if en %}Learn which route to take{% else %}试走不同路线，学会选路{% endif %}</small>
+    </div>
+  </div>
+</figure>

@@ -1,13 +1,13 @@
 - key: classification
   number: [第一章, Chapter 1]
   subject: [监督学习, Supervised learning]
-  zh: 从图片分类开始
-  en: Starting with images
+  zh: 用旧样本预测新结果
+  en: Predicting from labeled examples
   chapters:
     - id: "01"
-      zh: 只看四个像素，能分清手写的 0 和 1 吗？
-      en: Can four pixels tell a handwritten 0 from a 1?
-      topic: [图片分类, Image classification]
+      zh: 监督学习到底在学什么？
+      en: What is supervised learning?
+      topic: [分类与回归, Classification and regression]
     - id: "02"
       zh: 给一张新图找个邻居，认出 0 到 9
       en: Reading all ten digits by finding the closest match
@@ -19,8 +19,8 @@
 - key: training
   number: [第二章, Chapter 2]
   subject: [模型训练, Model training]
-  zh: 让预测更准
-  en: Improving predictions
+  zh: 从线性回归到神经网络
+  en: From linear regression to neural networks
   chapters:
     - id: "04"
       zh: 送三公里的外卖要多久？

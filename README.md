@@ -38,7 +38,9 @@ category: 学习记录
 
 [中文目录](/ml/)和[英文目录](/en/ml/)按 `_data/ml.yml` 中的章节顺序排列。新章节用普通文章发布，在文件头加入 `series: ml`、带引号的 `lesson: "02"` 和 `permalink: /ml/02/`。译文使用 `/en/ml/02/`。两种语言各自按已发布的文章生成链接，尚未写的章节只显示题目。
 
-系列默认使用极简版，地址加 `?view=v1` 可切到插画版。第一章的 `demo: ink` 加载手写数字示例的切换脚本。交互数据与文章分开保存，后续章节按需引入。
+系列默认使用极简版，地址加 `?view=v1` 可切到插画版。第一课的 `demo: ink` 加载订单实验和笔迹切换脚本。概念图在 `_includes/ml-context.html`，模拟订单见 `_includes/orders.html` 和 `assets/orders.js`，笔迹数据在 `_data/ink.json`。
+
+[配套学习仓库](https://github.com/nevvbeans/ml-notes)按课放置可编辑的 Markdown 笔记、Python 和 Notebook。修改第一课时，同步核对两个仓库的 `orders.py` 和 `digits.py`、网页实验与 Notebook 的输出。公开仓库只放课件和实验，学习进度单独保存。
 
 ## 站点
 

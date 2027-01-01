@@ -1,15 +1,30 @@
 """Four pixels, two digits. Run with Python, NumPy and scikit-learn.
 
 Data: E. Alpaydin and C. Kaynak (1998), UCI, doi:10.24432/C50P49.
-Tested with scikit-learn 1.8.0.
+CC BY 4.0. Subset, split and features differ from the original dataset.
 """
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 
 
+def split_digits():
+    digits = load_digits(n_class=2)
+    return train_test_split(
+        digits.images, digits.target, test_size=100,
+        random_state=42, stratify=digits.target
+    )
+
+
 def center_ink(image):
     return image[3:5, 3:5].mean()
+
+
+def fit(images, labels):
+    ink = np.array([center_ink(image) for image in images])
+    avg_zero = ink[labels == 0].mean()
+    avg_one = ink[labels == 1].mean()
+    return avg_zero, avg_one
 
 
 def predict(ink, avg_zero, avg_one):
@@ -19,13 +34,8 @@ def predict(ink, avg_zero, avg_one):
 
 
 def main():
-    digits = load_digits(n_class=2)
-    train, test, train_y, test_y = train_test_split(
-        digits.images, digits.target, test_size=100, random_state=42, stratify=digits.target
-    )
-    ink = np.array([center_ink(image) for image in train])
-    avg_zero = ink[train_y == 0].mean()
-    avg_one = ink[train_y == 1].mean()
+    train, test, train_y, test_y = split_digits()
+    avg_zero, avg_one = fit(train, train_y)
     guesses = np.array([predict(center_ink(image), avg_zero, avg_one) for image in test])
     print(f"Training means: 0 = {avg_zero:.2f}, 1 = {avg_one:.2f}")
     print(f"Always zero: {(test_y == 0).sum()}/{len(test)}")
