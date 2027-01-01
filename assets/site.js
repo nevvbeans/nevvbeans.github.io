@@ -1,11 +1,16 @@
 const root = document.documentElement;
+if (root.dataset.view === 'v2') {
+  for (const link of document.querySelectorAll('a[data-plain-href]')) {
+    link.href = link.dataset.plainHref;
+  }
+}
 const themeButton = document.querySelector('.switch');
 const updateButton = () => {
   const dark = root.dataset.theme === 'dark';
   const label = dark ? '切换浅色模式' : '切换深色模式';
   themeButton.title = label;
   themeButton.setAttribute('aria-label', label);
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#211e1b' : '#fff8e9';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
 };
 themeButton.hidden = false;
 updateButton();

@@ -1,6 +1,8 @@
 - name: 学习记录
   url: /archive/learning/
+  plain_url: /v2/learning/
   icon: book
 - name: 博客
   url: /archive/blog/
+  plain_url: /v2/blog/
   icon: pen

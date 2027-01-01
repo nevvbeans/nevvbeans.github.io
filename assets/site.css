@@ -50,6 +50,11 @@ img { display: block; max-width: 100% }
 .github .icon,.footer .icon { width: 15px }
 .footer { padding: 22px 0 28px; color: var(--quiet); font-size: 13px; gap: 8px }
 .footer span { font-size: 12px; margin-right: auto }
+.footer .footer-github,[data-view=v1] .plain-header { display: none }
+@media (max-width: 460px) {
+  .bar .github { display: none }
+  .footer .footer-github { display: inline-flex }
+}
 .footer a { gap: 6px; min-height: 40px }
 .switch { width: 40px; height: 40px; justify-content: center; border-radius: 50% }
 .switch:hover { background: var(--veil); color: var(--accent) }
@@ -125,7 +130,6 @@ main { width: 100% }
 .neighbors { display: flex; gap: 32px; border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 60px }
 .neighbors a { max-width: 47%; color: var(--quiet) }
 .neighbors :last-child:not(:first-child) { margin-left: auto; text-align: right }
-.neighbors:empty { display: none }
 
 @media (max-width:930px) {
   .collection { padding: 21px 18px; gap: 12px }

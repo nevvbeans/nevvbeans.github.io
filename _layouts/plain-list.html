@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign entries = site.posts %}
+{% if page.topic %}
+  {% assign entries = entries | where_exp: "item", "item.categories contains page.topic" %}
+{% endif %}
+<section class="plain-list" aria-labelledby="plain-title">
+  <h1 id="plain-title">{{ page.topic | default: "全部文章" }}</h1>
+  {% if entries.size > 0 %}
+    <ul>
+      {% for entry in entries %}
+        <li>
+          <div class="plain-meta">
+            <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
+            {% unless page.topic %}
+              {% for group in site.data.collections %}
+                {% if entry.categories contains group.name %}<a href="{{ group.plain_url }}">{{ group.name }}</a>{% endif %}
+              {% endfor %}
+            {% endunless %}
+          </div>
+          <h2><a class="post-link" href="{{ entry.url | escape }}?view=v2">{{ entry.title | escape }}</a></h2>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="plain-empty">这里还没有文章。</p>
+  {% endif %}
+  {% if page.topic %}<a href="/v2/" class="all-posts">← 全部文章</a>{% endif %}
+</section>

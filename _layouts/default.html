@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-view="{% if page.layout == 'plain-list' %}v2{% else %}v1{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,23 +13,45 @@
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <link rel="icon" href="/assets/mark.svg?v=2" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
-  <script>try { if (localStorage.getItem('journal-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=2">
-  <script src="/assets/site.js?v=2" defer></script>
+  <script>
+    try { if (localStorage.getItem('journal-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    {% if page.layout == 'post' or page.nav == 'about' %}
+    if (new URLSearchParams(location.search).get('view') === 'v2') document.documentElement.dataset.view = 'v2';
+    {% endif %}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  {% if page.layout == 'plain-list' or page.layout == 'post' or page.nav == 'about' %}
+    <link rel="stylesheet" href="/assets/plain.css">
+  {% endif %}
+  <script src="/assets/site.js?v=3" defer></script>
 </head>
 <body class="{% if page.nav == 'home' %}home{% else %}inside{% endif %}">
   <a class="skip" href="#content">跳到正文</a>
-  <header class="wrap bar">
+  {% unless page.layout == "plain-list" %}
+  {% assign plain_url = '/v2/' %}
+  {% if page.layout == "post" or page.nav == "about" %}
+    {% assign plain_url = page.url | append: '?view=v2' %}
+  {% elsif page.topic %}
+    {% assign topic = site.data.collections | where: 'name', page.topic | first %}
+    {% assign plain_url = topic.plain_url %}
+  {% endif %}
+  <header class="wrap bar illustrated-header">
     {% include logo.html %}
     <nav aria-label="主导航">
       <a href="/archive/" {% if page.layout == "archive" or page.layout == "post" %}aria-current="page"{% endif %}>归档</a>
       <a href="/about/" {% if page.nav == "about" %}aria-current="page"{% endif %}>关于</a>
+      <a href="{{ plain_url | escape }}" title="切换到极简版 V2">极简版</a>
       <a class="github" href="https://github.com/nevvbeans" aria-label="GitHub 个人主页">GitHub {% include icon.html name="diagonal" %}</a>
     </nav>
   </header>
+  {% endunless %}
+  {% if page.layout == "plain-list" or page.layout == "post" or page.nav == "about" %}
+    {% include plain-nav.html %}
+  {% endif %}
   <main id="content">{{ content }}</main>
   <footer class="wrap footer">
     <span>© {{ site.author }}</span>
+    <a class="footer-github" href="https://github.com/nevvbeans">GitHub</a>
     <button class="switch" type="button" hidden aria-label="切换深色模式">
       {% include icon.html name="sun" %}{% include icon.html name="moon" %}
     </button>

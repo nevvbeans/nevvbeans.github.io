@@ -1,0 +1,16 @@
+<header class="plain-header">
+  <div class="plain-bar">
+    <a class="plain-name" href="/v2/" {% if page.url == "/v2/" %}aria-current="page"{% endif %}>{{ site.title }} <small>V2</small></a>
+    <nav aria-label="极简版导航">
+      {% for group in site.data.collections reversed %}
+        <a href="{{ group.plain_url }}" {% if page.topic == group.name %}aria-current="page"{% endif %}>{{ group.name }}</a>
+      {% endfor %}
+      <a href="/about/?view=v2" {% if page.nav == "about" %}aria-current="page"{% endif %}>关于</a>
+      {% if page.layout == "post" or page.nav == "about" %}
+        <a href="{{ page.url | escape }}" class="to-original">插画版</a>
+      {% else %}
+        <a href="/" class="to-original">插画版</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

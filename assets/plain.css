@@ -1,0 +1,82 @@
+/* Text-first view shared by the V2 indexes and the canonical article pages. */
+:root[data-view=v2] {
+  --paper: #fdfdfd;
+  --ink: #171717;
+  --quiet: #696969;
+  --accent: #206dcc;
+  --rule: #e5e5e5;
+  --veil: #f3f4f6;
+  --plain-width: min(740px, 100% - 60px);
+}
+:root[data-view=v2][data-theme=dark] {
+  --paper: #18191b;
+  --ink: #ededed;
+  --quiet: #b5b5b5;
+  --accent: #8dbfff;
+  --rule: #37383a;
+  --veil: #242629;
+}
+[data-view=v2] body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+[data-view=v2] .illustrated-header, [data-view=v2] .about img { display: none }
+[data-view=v2] .inside main { flex: none }
+[data-view=v2] .footer { margin-top: auto; width: var(--plain-width); border-top: 1px solid var(--rule); padding: 20px 0 25px; gap: 12px }
+[data-view=v2] .footer .footer-github { display: inline-flex }
+[data-view=v2] .footer span, [data-view=v2] .footer a { font-size: 14px }
+[data-view=v2] a:hover { text-decoration: underline; text-underline-offset: .18em }
+[data-view=v2] ::selection { color: #102035; background: #cde3ff }
+.plain-header { border-top: 5px solid #424242; border-bottom: 1px solid var(--rule) }
+.plain-bar, .plain-bar nav, .plain-meta { display: flex; align-items: center }
+.plain-bar { width: var(--plain-width); margin-inline: auto; min-height: 63px; justify-content: space-between }
+.plain-bar nav { gap: 24px }
+.plain-bar nav a { padding: 8px 0; font-size: 16px }
+.plain-name { font-size: 26px; font-weight: 400; letter-spacing: -.035em; white-space: nowrap }
+.plain-name small { font-size: 13px; letter-spacing: .025em; color: var(--quiet) }
+.plain-bar a[aria-current]:not(.plain-name) { color: var(--accent); text-decoration: underline; text-underline-offset: 5px }
+.plain-bar .to-original { color: var(--quiet) }
+.plain-list, [data-view=v2] .reader {
+  width: var(--plain-width); margin: 38px auto 70px; text-align: left; overflow-wrap: anywhere;
+}
+.plain-list h1, [data-view=v2] .reader h1 {
+  font-size: 28px; margin: 0 0 22px; line-height: 1.45; font-weight: 500; letter-spacing: -.02em;
+}
+.plain-list ul { list-style: none; margin: 0; padding: 0 }
+.plain-list li { margin: 0 0 28px }
+.plain-list h2 { font-size: 24px; font-weight: 400; margin: 3px 0 0; line-height: 1.45 }
+.plain-meta { color: var(--quiet); font-size: 14px; gap: 14px }
+.plain-meta a { font-size: 13px }
+.plain-meta a::before { content: "·"; padding-right: 14px }
+.post-link, .all-posts, [data-view=v2] .meta a, [data-view=v2] .neighbors a { color: var(--accent) }
+.plain-empty { color: var(--quiet); margin-bottom: 32px }
+.all-posts { font-size: 15px }
+[data-view=v2] .reader { max-width: none }
+[data-view=v2] .post h1 { font-size: clamp(29px, 3.3vw, 40px); margin: 0 0 8px; line-height: 1.35 }
+[data-view=v2] .post .back { display: none }
+[data-view=v2] .meta { border: 0; margin: 0 0 32px; padding: 0 }
+[data-view=v2] .about p { margin-left: 0; max-width: none }
+[data-view=v2] .prose { font-size: 17px; line-height: 1.85; letter-spacing: 0 }
+[data-view=v2] .prose p { margin: 1em 0 }
+[data-view=v2] .prose img { border-radius: 0 }
+[data-view=v2] .prose h2 { font-size: 1.4em; margin: 1.5em 0 .6em; font-weight: 500 }
+[data-view=v2] .neighbors { margin-top: 38px }
+@media (max-width: 610px) {
+  :root[data-view=v2] { --plain-width: calc(100% - 40px) }
+  .plain-bar { flex-wrap: wrap; gap: 0 16px; padding-block: 7px }
+  .plain-name { font-size: 22px }
+  .plain-bar nav { gap: 15px }
+  .plain-bar nav a { font-size: 14px }
+  .plain-list, [data-view=v2] .reader { margin-block: 28px 55px }
+  .plain-list h1 { font-size: 24px; margin-bottom: 20px }
+  .plain-list h2 { font-size: 21px }
+  [data-view=v2] .prose { font-size: 16px }
+  [data-view=v2] .footer { gap: 6px }
+  [data-view=v2] .footer a, [data-view=v2] .footer span { font-size: 12px }
+}
+@media (max-width:385px) {
+  .plain-bar nav { gap: 11px }
+  .plain-name small { display: none }
+  .plain-bar nav a { font-size: 13px }
+  [data-view=v2] .footer .icon { width: 13px }
+}
