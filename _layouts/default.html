@@ -41,7 +41,8 @@
   {% endif %}
   <script src="/assets/site.js?v=4" defer></script>
   {% if page.series == 'ml' %}
-    <link rel="stylesheet" href="/assets/ml.css">
+    <link rel="stylesheet" href="/assets/ml.css?v=2">
+    {% if page.layout == 'ml-index' %}<script src="/assets/ml-route.js" defer></script>{% endif %}
     {% if page.demo == 'ink' %}<script src="/assets/ink.js" defer></script>{% endif %}
   {% endif %}
 </head>

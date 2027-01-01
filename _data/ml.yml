@@ -1,20 +1,26 @@
-- zh: 从图片开始
+- key: classification
+  number: [第一章, Chapter 1]
+  subject: [监督学习, Supervised learning]
+  zh: 从图片分类开始
   en: Starting with images
   chapters:
     - id: "01"
       zh: 只看四个像素，能分清手写的 0 和 1 吗？
       en: Can four pixels tell a handwritten 0 from a 1?
-      topic: [图片分类, Classification]
+      topic: [图片分类, Image classification]
     - id: "02"
       zh: 给一张新图找个邻居，认出 0 到 9
       en: Reading all ten digits by finding the closest match
-      topic: [最近邻, Nearest neighbors]
+      topic: [最近邻识别, Nearest neighbors]
     - id: "03"
       zh: 准确率 98.6%，剩下五张错在哪儿？
       en: 98.6% accuracy. What went wrong on the other five?
-      topic: [模型评估, Evaluation]
-- zh: 模型是怎么学的
-  en: How a model learns
+      topic: [模型评估, Model evaluation]
+- key: training
+  number: [第二章, Chapter 2]
+  subject: [模型训练, Model training]
+  zh: 让预测更准
+  en: Improving predictions
   chapters:
     - id: "04"
       zh: 送三公里的外卖要多久？
@@ -22,30 +28,33 @@
       topic: [线性回归, Linear regression]
     - id: "05"
       zh: 一次调多少，才能让预测更准？
-      en: How big a step should I take?
+      en: How big should each step be?
       topic: [梯度下降, Gradient descent]
     - id: "06"
       zh: 神经网络能赢过最近邻吗？
       en: Can a neural network beat nearest neighbors?
       topic: [神经网络, Neural networks]
-- zh: 让程序自己试错
+- key: reinforcement
+  number: [第三章, Chapter 3]
+  subject: [强化学习, Reinforcement learning]
+  zh: 让程序自己试错
   en: Learning by trial and error
   chapters:
     - id: "07"
       zh: 机器人得了高分，为什么没送到货？
       en: A high score and an undelivered parcel
-      topic: [强化学习, Reinforcement learning]
+      topic: [Q-learning 与奖励设计, Q-learning and reward design]
     - id: "08"
       zh: 换一张地图，它还会走吗？
-      en: What happens if I change the map?
+      en: What happens when the map changes?
       topic: [游戏智能体, Game agents]
-- zh: 顺路试试
-  en: Detours
+- key: extras
+  subject: [自由探索, Further experiments]
   chapters:
     - id: "A"
       zh: 把答案藏起来，看看笔迹能分成几组
       en: Grouping handwriting without labels
-      topic: [聚类, Clustering]
+      topic: [无监督聚类, Unsupervised clustering]
     - id: "B"
       zh: 用六部电影决定今晚看什么
       en: Picking tonight’s film from six past choices

@@ -1,20 +1,60 @@
 .ml-index a, .ml-trail a, .ml-foot a { color: var(--accent) }
+:root[data-view=v2][data-theme=light] { --paper: #fff }
 .ml-parent, .ml-trail, .ml-foot { font-size: 15px }
 .ml-index .ml-parent, .ml-trail { display: block; margin-bottom: 14px }
 .ml-trail { color: var(--quiet); font-variant-numeric: tabular-nums }
 .ml-trail span { margin-inline: .35em }
-.reader.ml-index h1 { margin-bottom: .45em; font-size: clamp(28px, 4vw, 36px) }
-.ml-intro { max-width: 38em; font-size: 17px; line-height: 1.85 }
-.ml-index section { margin-top: 2.15em }
-.ml-index h2 { font-size: 1.24em; font-weight: 600; line-height: 1.6; margin: 0 0 .3em }
-.ml-index ol { margin: 0; padding: 0; list-style: none }
-.ml-index li { display: grid; grid-template-columns: 2ch 1fr auto; gap: 1.2em; padding: 14px 0; align-items: baseline; border-bottom: 1px solid var(--rule) }
-.ml-index li > div { font-size: 17px }
-.ml-index li a { font-size: 1.08em }
-.ml-index li small, .ml-index time, .ml-no { display: block; color: var(--quiet); font-size: 14px; font-variant-numeric: tabular-nums }
-.ml-index li small { margin-top: 3px }
-.ml-no { font-family: ui-monospace, Consolas, monospace }
-.ml-index li:target { background: var(--veil) }
+.ml-index {
+  --ml-scale: 1;
+  --ml-bg: #f2f8fa;
+  --ml-sea: #397189;
+  --ml-shore: #c5e3df;
+  --ml-flag: #ffd9a2;
+}
+[data-theme=dark] .ml-index {
+  --ml-bg: #1c2c33;
+  --ml-sea: #a6cddc;
+  --ml-shore: #31565b;
+  --ml-flag: #bd7953;
+}
+.ml-heading, .ml-scale { display: flex; align-items: center }
+.ml-heading { justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 14px }
+.reader.ml-index h1 { margin: 0; font-size: clamp(24px, 3.6vw, 32px) }
+.ml-scale { font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums }
+.ml-scale button { min-width: 32px; height: 34px; border-radius: 4px }
+.ml-scale button[data-step="0"] { min-width: 43px }
+.ml-scale button:not([data-step="0"]) { font-size: 19px }
+.ml-scale button:enabled:hover { background: var(--veil); color: var(--accent) }
+.ml-scale button:disabled { opacity: .45 }
+.ml-route { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: var(--ml-bg); color: var(--ml-sea); border-radius: 8px }
+.ml-waters { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; pointer-events: none }
+.ml-route a { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 3px 12px; color: inherit; line-height: 1.45; font-size: calc(13px * var(--ml-scale)) }
+.ml-route a svg { width: min(90%, calc(94px * var(--ml-scale))); margin: 0 auto 1px }
+.ml-route a span { text-shadow: 0 0 4px var(--ml-bg), 0 0 4px var(--ml-bg) }
+.ml-route a:hover { text-decoration: underline; text-underline-offset: .2em }
+.ml-route a:focus-visible { outline-offset: -3px }
+.ml-outline { font-size: calc(15px * var(--ml-scale)); margin-top: 1.55em }
+.ml-outline section { scroll-margin-top: 22px }
+.ml-outline section + section { margin-top: 1.24em }
+.ml-outline h2 { display: flex; align-items: baseline; gap: .86em; margin: 0 0 .24em; font-size: 1.18em; font-weight: 600; line-height: 1.6 }
+.ml-number { white-space: nowrap; flex: none }
+.ml-subtitle { font-weight: 400; color: var(--quiet); font-size: .94em }
+.ml-outline ol { margin: 0; padding: 0 0 0 2em; list-style: none }
+.ml-outline li { display: flex; gap: .95em; align-items: baseline; min-height: 1.78em; font-size: .96em; line-height: 1.78 }
+.ml-outline li a { text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
+.ml-no { width: 2ch; flex: none; color: var(--quiet); font: .91em/1.6 ui-monospace, Consolas, monospace }
+.ml-outline li:target, .ml-outline section:target h2 { color: var(--accent) }
+.ml-aims { display: grid; grid-template-columns: max-content 1fr; gap: .52em 1.25em; align-items: baseline; margin: 1.5em 0; font-size: .96em; line-height: 1.75 }
+.ml-aims dt { font-weight: 600 }
+.ml-aims dd { margin: 0 }
+.ml-lesson .highlight { --kw: #8b2994; --fn: #075db7; --num: #a83f0c; --builtin: #00705d; --op: #a62254 }
+[data-theme=dark] .ml-lesson .highlight { --kw: #d3a8ff; --fn: #8ecbff; --num: #ffc188; --builtin: #76ded2; --op: #ffa5c1 }
+.ml-lesson .highlight :is(.k,.kn,.kd,.kc,.kr) { color: var(--kw); font-weight: 600 }
+.ml-lesson .highlight :is(.nf,.nc,.na) { color: var(--fn) }
+.ml-lesson .highlight :is(.m,.mi,.mf,.mh,.mo) { color: var(--num) }
+.ml-lesson .highlight :is(.nb,.s,.s1,.s2,.se) { color: var(--builtin) }
+.ml-lesson .highlight :is(.o,.ow) { color: var(--op) }
+.ml-lesson .highlight :is(.c,.c1,.cm) { color: var(--quiet); font-style: italic }
 .ml-foot { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; margin: 42px 0 0; padding: 21px 0; color: var(--quiet); border-top: 1px solid var(--rule) }
 .ink-figure { margin: 1.4em 0; padding: 1em 0; border-block: 1px solid var(--rule); font-size: 15px; text-align: center; letter-spacing: 0; line-height: 1.5; font-variant-numeric: tabular-nums }
 .ink-key, .ink-figure figcaption { display: flex; align-items: center; gap: 12px; justify-content: center; font-size: 14px; color: var(--quiet) }
@@ -36,10 +76,18 @@
 .ink-quiz details div { margin: 12px auto; text-align: left; max-width: 32em }
 .prose .ml-source { display: block; color: var(--quiet); font-size: 14px; line-height: 1.75; margin-top: 2.2em }
 @media(max-width: 540px) {
-  .ml-index li { gap: .1em .75em; grid-template-columns: 2ch minmax(0,1fr) }
-  .ml-index li > small, .ml-index time { grid-column: 2; margin: 0; font-size: 12px }
-  .ml-index li > div, .ml-intro { font-size: 16px }
-  .ml-index li > div small { display: none }
+  .ml-outline { font-size: calc(14.5px * var(--ml-scale)) }
+  .ml-outline h2 { font-size: 1.125em; gap: .65em }
+  .ml-outline ol { padding-left: 1.5em }
+  .ml-outline li { line-height: 1.95 }
+  .ml-route a { font-size: calc(12px * var(--ml-scale)) }
+  .ml-aims { gap: .6em .8em }
+  .ml-scale button { min-width: 29px }
+  .ml-heading { gap: 6px }
+  html:lang(en) .ml-route a { font-size: max(11px,min(3.2vw,calc(13px * var(--ml-scale)))) }
+  html:lang(en) .ml-heading { align-items: baseline }
+  html:lang(en) .ml-route a span { overflow-wrap: normal }
+  html:lang(en) .ml-number { font-size: .88em }
   .ink-pair { gap: 12px }
   .ink-picture, .ink-key, .ink-figure figcaption { font-size: 13px }
   .ink-grid::after { border-width: 1.5px }

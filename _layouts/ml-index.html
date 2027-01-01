@@ -8,32 +8,36 @@ layout: default
 {% assign notes = entries | where: 'series', 'ml' %}
 <article class="reader ml-index">
   <a class="ml-parent" href="{{ base }}/archive/learning/" data-plain-href="{{ base }}/v2/learning/">← {{ ui.topics['学习记录'] | default: '学习记录' }}</a>
-  <h1>{{ page.title }}</h1>
-  <p class="ml-intro">{{ content | strip }}</p>
+  <div class="ml-heading">
+    <h1>{{ page.title }}</h1>
+    <div class="ml-scale" role="group" aria-label="{% if col == 0 %}路线图和目录缩放{% else %}Map and outline zoom{% endif %}" hidden>
+      <button type="button" data-step="-1" aria-label="{% if col == 0 %}缩小{% else %}Zoom out{% endif %}">−</button>
+      <button type="button" data-step="0" aria-label="{% if col == 0 %}恢复原始大小{% else %}Reset zoom{% endif %}"><span aria-live="polite">100%</span></button>
+      <button type="button" data-step="1" aria-label="{% if col == 0 %}放大{% else %}Zoom in{% endif %}">+</button>
+    </div>
+  </div>
+  {% include ml-route.html %}
+  <div class="ml-outline">
   {% for part in site.data.ml %}
-    <section>
-      <h2>{{ part[lang] }}</h2>
+    <section id="{{ part.key }}">
+      <h2>
+        {% if part.number %}<span class="ml-number">{{ part.number[col] }}</span>{% endif %}
+        <span>{{ part.subject[col] }}{% if part[lang] %}<span class="ml-subtitle">{% if col == 0 %}——{% else %} — {% endif %}{{ part[lang] }}</span>{% endif %}</span>
+      </h2>
       <ol>
         {% for chapter in part.chapters %}
           {% assign note = notes | where: 'lesson', chapter.id | first %}
           <li id="lesson-{{ chapter.id }}">
             <span class="ml-no">{{ chapter.id }}</span>
-            <div>
-              {% if note %}
-                <a href="{{ note.url }}?view=v1" data-plain-href="{{ note.url }}">{{ note.title | escape }}</a>
-              {% else %}
-                <span>{{ chapter[lang] }}</span>
-              {% endif %}
-              <small>{{ chapter.topic[col] }}</small>
-            </div>
             {% if note %}
-              <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: ui.date }}</time>
+              <a href="{{ note.url }}?view=v1" data-plain-href="{{ note.url }}" title="{{ note.title | escape }}">{{ chapter.topic[col] }}</a>
             {% else %}
-              <small>{{ ui.forthcoming }}</small>
+              <span>{{ chapter.topic[col] }}</span>
             {% endif %}
           </li>
         {% endfor %}
       </ol>
     </section>
   {% endfor %}
+  </div>
 </article>
