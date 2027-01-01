@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>手写数字识别器 · 01</title>
+<style>
+:root{color-scheme:only light;--ink:#172d3d;--muted:#516776;--line:#dae3e8;--wash:#f2f7fa;--sea:#11695e;--tint:#e0f3ed;--blue:#145aa0;--rust:#9b4719;--dot:#b5dcd2;--miss:#ffcfaa;--paper:#fff}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft Yahei",sans-serif;margin:0}
+main{width:min(944px,100% - 48px);margin:0 auto 40px}
+p,h1,h2,h3,figure{margin:0}
+a{color:var(--blue);text-underline-offset:.22em}
+small,.small,footer{font-size:14px;color:var(--muted)}
+button,input{font:inherit;color:inherit}
+button{background:#fff;border:1px solid #c9d6df;border-radius:6px;padding:8px 15px;font-weight:500;font-size:15px;min-height:40px;cursor:pointer}
+button:hover:enabled{border-color:var(--blue);color:var(--blue)}
+button:disabled{cursor:default;opacity:.52}
+button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button.primary:hover:enabled{background:#0c564c;color:#fff;border-color:#0c564c}
+button.link{background:none;color:var(--blue);padding:4px;border:0;text-underline-offset:4px}
+button.link:hover:enabled{text-decoration:underline}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #5795df;outline-offset:3px}
+[hidden]{display:none!important}
+nav,.title,.row,.actions,.stat,.scoreline,.footline{display:flex;gap:12px;align-items:center}
+nav,.title,.row,.scoreline,.footline{justify-content:space-between}
+nav{min-height:58px;border-bottom:1px solid var(--line);font-size:14px}
+nav a{text-decoration:none;display:flex;align-items:center;gap:9px}
+nav a:hover{text-decoration:underline}
+nav svg{width:25px;height:25px}
+.title{padding:22px 0 24px}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.35;letter-spacing:.02em;font-weight:650}
+.title p{margin-top:7px;color:var(--muted)}
+#pair{width:116px;flex:none;image-rendering:pixelated}
+#desk{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:34px}
+#desk>section{min-width:0}
+h2{font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.step{font:15px/1.5 Consolas,monospace;font-weight:600;letter-spacing:.07em;color:var(--sea)}
+.tip{margin:8px 0 13px;font-size:15px}
+#editor{background:var(--wash);border:1px solid var(--line);border-radius:9px;padding:13px 16px;font:15px/1.95 Consolas,"Liberation Mono",monospace;overflow:auto}
+#editor>div{white-space:pre}
+.kw{color:#803e98;font-weight:600}
+.fn{color:var(--blue)}
+.no{color:var(--rust)}
+#rule{min-width:0;width:12ch;max-width:46%;background:white;border:1.5px solid #72a799;padding:4px 5px;border-radius:4px;text-align:center;letter-spacing:0;line-height:1.45}
+#rule::placeholder{color:#5c767f;letter-spacing:.1em}
+#rule[aria-invalid=true]{border-color:var(--rust)}
+.run{margin:13px 0 4px}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--blue);text-underline-offset:3px}
+summary:hover{text-decoration:underline}
+#feedback{font-size:14px;min-height:1.7em;color:var(--muted);margin-top:5px}
+#feedback.warn{color:var(--rust)}
+#feedback.pass,#gain{color:var(--sea)}
+#report{margin-top:14px;padding:15px 0 0;border-top:1px solid var(--line)}
+#score{font:bold 33px/1.2 Consolas,monospace;color:var(--sea);font-variant-numeric:tabular-nums}
+#gain{font-size:15px;font-weight:600}
+#cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:12px 0 8px}
+#cells i{height:10px;background:var(--dot);border-radius:2px}
+#cells .miss{background:var(--miss)}
+#cells .chosen{outline:2px solid var(--rust);outline-offset:1px}
+.legend{display:flex;gap:15px;color:var(--muted);font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--dot);margin-right:6px}
+.legend span+span::before{background:var(--miss)}
+#board{padding:17px 18px 15px;border-radius:12px;border:1px solid var(--line);align-self:start}
+#board .tip{color:var(--muted)}
+#drawing{position:relative;width:min(100%,250px);aspect-ratio:1;margin:12px auto 7px}
+#paper{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none;background-color:#fcfdff;background-image:linear-gradient(to right,#e3ebf0 1px,transparent 1px),linear-gradient(to bottom,#e3ebf0 1px,transparent 1px);background-size:12.5% 12.5%;outline:1px solid #c9d9e2;border-radius:5px}
+#drawing::after{position:absolute;content:"";inset:37.5%;outline:2px solid #e88537;pointer-events:none}
+#ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#ghost svg{width:74%;height:85%;color:#b2c6d0;stroke-dasharray:5 7}
+#strip{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:14px 0 0;margin-top:6px}
+#mini{width:68px;height:68px;border:1px solid var(--line);image-rendering:pixelated}
+#guess{font:700 39px/1.2 Consolas,monospace;color:var(--sea);text-align:center}
+#numbers{font:14px/1.75 Consolas,"Microsoft Yahei",monospace;color:var(--muted);font-variant-numeric:tabular-nums}
+#paperNote{font-size:14px;margin-top:10px;color:var(--muted);min-height:1.6em}
+#save{border-block:1px solid var(--line);margin-top:23px;padding:18px 0}
+.actions{flex-wrap:wrap;gap:10px;margin-top:12px}
+#saved{font-size:14px;margin-top:7px;color:var(--sea)}
+#saved:empty{display:none}
+#pythonSource{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);color:var(--ink);font:14px/1.75 Consolas,monospace;padding:12px 15px;border-radius:7px}
+#frozen h2{margin-bottom:12px}
+footer{padding:18px 0 0;line-height:1.8;font-size:13px}
+footer p+p{margin-top:5px}
+#download-note{margin-top:8px}
+@media(max-width:850px){
+  main{width:min(100% - 36px,720px)}
+  #desk{gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  #editor{font-size:13px;padding:10px}
+  #board{padding:13px}
+  #pair{width:90px}
+  #strip{gap:10px}
+  #mini{width:54px;height:54px}
+}
+@media(max-width:720px){
+  main{max-width:500px}
+  #desk{grid-template-columns:1fr;gap:20px}
+  #board{padding:15px}
+  .title{padding:16px 0}
+  .title p{font-size:15px}
+  #pair{display:none}
+  #editor{font-size:clamp(11.5px,3.44vw,15px)}
+  #rule{width:10ch}
+  .tip{font-size:14px}
+  #cells{gap:3px}
+  #cells i{height:8px}
+  #gain{font-size:14px}
+  nav{min-height:50px}
+  .actions button{padding:8px 12px}
+  #score{font-size:30px}
+  #numbers{font-size:13px}
+  .scoreline,.row{flex-wrap:wrap;gap:4px 10px}
+  #desk.portable #board{grid-row:1}
+}
+@media(max-width:365px){
+  main{width:calc(100% - 26px)}
+  #editor{padding:8px 6px}
+  #rule{width:9ch}
+  #board{padding:12px}
+  .legend{gap:7px}
+  .legend span::before{width:8px;margin-right:3px}
+  #strip{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <a id="back" href="https://nevvbeans.github.io/ml/01/">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 0v5M16 27v5M0 16h5M27 16h5"/><path d="m9 23 4-10 10-4-4 10z" fill="#d7eee9"/><path d="m23 9-10 4 6 6z" fill="#166856"/></svg>
+    <span data-en="01 · Supervised learning">01 · 监督学习</span>
+  </a>
+  <button id="lang" class="link" type="button" data-en="中文">English</button>
+</nav>
+<div class="title">
+  <div><h1 data-en="Handwritten digit reader">手写数字识别器</h1>
+    <p id="lead" data-en="Write one comparison, test it on 100 images and take your reader home.">写一句判断，在 100 张图上试跑，带走一个能认手写 0 和 1 的小程序。</p>
+  </div>
+  <canvas id="pair" width="19" height="8" aria-hidden="true"></canvas>
+</div>
+<noscript>请启用 JavaScript 来运行手写板。 Enable JavaScript to use the drawing pad.</noscript>
+<div id="desk">
+<section>
+  <div id="edit">
+    <h2><span class="step">01</span><span data-en="Write the rule">写下判断条件</span></h2>
+    <p class="tip" data-en="d0 and d1 are distances to the learned examples of 0 and 1. The closer one wins. When should the function return 0?">d0、d1 分别是这张图到 0 和 1 两个代表值的距离。谁近就选谁。什么情况下应该返回 0？</p>
+    <form id="code" autocomplete="off">
+      <div id="editor">
+        <div><span class="kw">def</span> <span class="fn">predict</span>(ink, avg_zero, avg_one):</div>
+        <div>    d0 = <span class="fn">abs</span>(ink - avg_zero)</div>
+        <div>    d1 = <span class="fn">abs</span>(ink - avg_one)</div>
+        <div>    <span class="kw">return</span> <span class="no">0</span> <span class="kw">if</span> <input id="rule" aria-label="返回 0 的条件" type="text" inputmode="text" placeholder="_____" maxlength="25" autocapitalize="off" spellcheck="false" aria-describedby="feedback"> <span class="kw">else</span> <span class="no">1</span></div>
+      </div>
+      <div class="row run">
+        <button class="primary" type="submit" id="run" data-en="Test on 100 images">试跑 100 张</button>
+        <button class="link" type="button" id="reset" data-en="Back to baseline">回到起点</button>
+      </div>
+    </form>
+    <div id="feedback" role="status"></div>
+    <details id="hint">
+      <summary data-en="A small hint">给一点提示</summary>
+      <p data-en="Imagine d0 = 1 and d1 = 12. This should give 0. Put d0 and d1 on either side of a comparison sign.">假设 d0 是 1，d1 是 12，应该选 0。用一个比较符号连接 d0 和 d1，让这个例子的条件成立。</p>
+    </details>
+  </div>
+  <div id="frozen" hidden>
+    <h2 data-en="The rule inside this reader">这个识别器的判断规则</h2>
+    <p class="small" data-en="The two reference values come from 260 labeled drawings. Every new drawing is judged by the mean of its four center pixels.">两个代表值由 260 张带标签的图学得。这一版用中央四格的平均墨迹判断数字。</p>
+    <pre id="pythonSource"></pre>
+  </div>
+  <div id="report" aria-live="polite">
+    <div class="scoreline">
+      <div class="stat"><b id="score"></b><small id="base"></small></div>
+      <b id="gain"></b>
+    </div>
+    <div id="cells" aria-hidden="true"></div>
+    <div class="row">
+      <div class="legend"><span id="hits"></span><span id="misses"></span></div>
+      <button type="button" class="link" id="next" data-en="Inspect a miss →">看一张错图 →</button>
+    </div>
+    <p class="small" id="centers"></p>
+  </div>
+</section>
+<section id="board">
+  <h2><span class="step" id="drawStep">02</span><span data-en="Draw a 0 or 1">亲手写一个 0 或 1</span></h2>
+  <p class="tip" data-en="Draw over the guide or try a sample. The model sees only the orange square.">沿虚线画一个大字，或试试样本。程序只看橙框里的四格。</p>
+  <div id="drawing">
+    <canvas id="paper" width="320" height="320" aria-label="手写板"></canvas>
+    <div id="ghost" aria-hidden="true"><svg viewBox="0 0 180 220" fill="none" stroke="currentColor" stroke-width="3"><path d="M94 16C27 11 7 203 86 204C169 205 166 10 94 16Z"/></svg></div>
+  </div>
+  <div class="row">
+    <button id="sample0" class="link" type="button" data-en="Sample 0">样本 0</button>
+    <button id="sample1" class="link" type="button" data-en="Sample 1">样本 1</button>
+    <button id="clear" class="link" type="button" data-en="Clear">清空重写</button>
+  </div>
+  <div id="strip" aria-live="polite">
+    <canvas id="mini" width="80" height="80" aria-hidden="true"></canvas>
+    <div><div class="small" data-en="Guess">预测</div><div id="guess">–</div></div>
+    <div id="numbers"><div id="mean"></div><div id="dist"></div></div>
+  </div>
+  <p id="paperNote" role="status"></p>
+</section>
+</div>
+<section id="save">
+  <h2><span class="step" id="saveStep">03</span><span id="saveTitle" data-en="Take your work with you">带走你的作品</span></h2>
+  <div class="actions">
+    <button id="html" class="primary" type="button" disabled data-en="Save reader · HTML">保存识别器 · HTML</button>
+    <button id="python" type="button" disabled data-en="Get code · Python">下载代码 · Python</button>
+    <button id="copy" class="link" type="button" disabled data-en="Copy results">复制实验结果</button>
+  </div>
+  <p class="small" id="download-note"></p>
+  <p id="saved" role="status"></p>
+</section>
+<footer>
+  <p id="about" data-en="The browser evaluates only this comparison. The Python download runs the same logic with NumPy and scikit-learn. Drawings stay in this tab.">网页只计算这条比较式。下载的 Python 文件可以用 NumPy 和 scikit-learn 复跑。手写笔迹只留在当前页面。</p>
+  <p data-en="These 100 images are a fixed practice set. Trying many rules on them makes them unsuitable for a final evaluation. Handwriting on this pad may differ from the dataset.">100 张图是固定的练习样本。反复用它们挑规则后，需要另留新图做最终评估。手写板上的表现可能不同。</p>
+  <p><a href="https://github.com/nevvbeans/ml-notes/tree/main/01-supervised-learning" data-en="Source">源码</a> · E. Alpaydin &amp; C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">UCI Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span data-en="Filtered, split again, summarized and redrawn.">筛选、重新划分、提取特征并重绘。</span></p>
+</footer>
+</main>
+<script type="application/json" id="data">{"train":[[4,13,0,16,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,24,25,1,0,3,5,6,0,0,0,1,2,15,1,0,2,2,0,15,0,8,0,0,11,0,1,0,1,0,6,0,0,0,4,0,8,0,2,0,8,1,0,1,3,0,0,8,9,7,0,0,4,0,0,0,0,0,3,6,11,0,0,0,1,0,17,4,0,14,2,5,0,10,11,0,18,1,0,0,5,5,0,1,0,0,17,0,10,1,1,0,10,0,0,0,0,0],[60,58,64,62,47,64,49,56,51,62,64,64,56,60,56,60,14,52,64,25,64,64,64,63,62,41,61,44,61,45,55,61,62,45,64,47,64,60,64,63,51,55,61,51,64,33,50,56,60,44,58,61,51,64,55,50,62,61,64,63,64,10,57,46,63,50,47,51,59,64,51,64,48,52,57,64,62,50,55,55,61,64,64,56,64,38,61,64,21,58,45,63,64,64,53,55,51,64,16,52,55,58,61,50,58,61,40,64,61,57,64,62,57,61,47,62,55,64,22,41,26,36,48,17,46,54,58,60,49,47,64]],"test":[[1,[0,0,1,12,10,3,0,0,0,0,7,16,16,7,0,0,0,0,12,16,16,3,0,0,0,0,14,16,16,2,0,0,0,1,15,16,16,5,0,0,0,0,15,16,15,2,0,0,0,0,11,16,16,8,0,0,0,0,1,7,12,10,0,0]],[1,[0,0,3,15,12,2,0,0,0,0,1,16,16,6,0,0,0,0,4,16,16,2,0,0,0,0,3,16,16,6,0,0,0,0,4,16,16,0,0,0,0,0,1,15,16,6,0,0,0,0,4,16,16,4,0,0,0,0,4,16,16,6,0,0]],[1,[0,0,6,16,11,0,0,0,0,0,9,16,16,5,0,0,0,0,8,16,16,4,0,0,0,0,10,16,13,0,0,0,0,0,13,16,12,0,0,0,0,0,10,16,9,0,0,0,0,0,9,16,10,0,0,0,0,0,4,15,16,3,0,0]],[0,[0,0,6,16,13,11,1,0,0,0,16,15,12,16,1,0,0,3,16,7,0,13,6,0,0,4,16,0,0,10,8,0,0,8,16,0,0,14,6,0,0,5,16,7,9,16,5,0,0,1,15,16,16,16,1,0,0,0,6,16,14,6,0,0]],[0,[0,0,2,12,9,0,0,0,0,0,11,15,12,5,0,0,0,0,15,5,0,14,0,0,0,2,15,1,0,9,7,0,0,4,10,0,0,7,8,0,0,0,12,0,0,8,10,0,0,2,15,5,10,16,1,0,0,0,5,14,12,4,0,0]],[0,[0,0,9,13,8,0,0,0,0,0,13,16,16,12,0,0,0,2,16,7,6,15,3,0,0,8,14,0,0,8,3,0,0,5,14,0,0,8,8,0,0,2,16,13,11,14,4,0,0,3,16,15,16,6,0,0,0,0,6,14,8,0,0,0]],[0,[0,0,2,14,13,3,0,0,0,0,13,13,9,11,0,0,0,0,16,7,0,12,0,0,0,3,16,5,0,10,5,0,0,5,16,1,0,8,5,0,0,3,16,1,0,10,5,0,0,0,16,8,5,14,3,0,0,0,4,16,16,9,1,0]],[1,[0,0,8,12,11,6,0,0,0,0,8,16,16,13,2,0,0,2,14,16,16,14,2,0,0,2,13,16,16,8,0,0,0,4,16,16,16,8,0,0,0,4,16,16,16,10,0,0,0,1,11,16,16,8,0,0,0,0,4,11,12,7,0,0]],[1,[0,0,0,1,13,13,0,0,0,0,4,15,15,16,0,0,0,8,16,10,6,14,0,0,0,10,6,0,8,13,0,0,0,0,0,0,10,13,0,0,0,0,0,0,13,9,0,0,0,0,0,0,14,7,0,0,0,0,0,0,16,7,0,0]],[0,[0,0,3,14,7,0,0,0,0,0,14,16,14,9,0,0,0,4,16,16,11,15,3,0,0,5,15,6,0,4,8,0,0,8,8,0,0,4,8,0,0,5,11,0,0,6,6,0,0,0,13,10,5,15,5,0,0,0,2,12,14,8,0,0]],[1,[0,0,4,14,11,3,0,0,0,0,1,15,16,6,0,0,0,0,0,16,16,9,0,0,0,0,1,14,16,3,0,0,0,0,6,16,16,2,0,0,0,0,8,16,15,0,0,0,0,0,7,16,11,0,0,0,0,0,6,15,14,4,0,0]],[0,[0,0,6,15,9,0,0,0,0,0,11,16,16,13,0,0,0,0,10,16,16,16,7,0,0,1,16,8,0,11,8,0,0,7,14,1,0,10,8,0,0,8,12,0,0,13,4,0,0,5,16,8,9,13,0,0,0,0,6,12,13,5,0,0]],[1,[0,0,0,0,14,13,1,0,0,0,0,5,16,16,2,0,0,0,0,14,16,12,0,0,0,1,10,16,16,12,0,0,0,3,12,14,16,9,0,0,0,0,0,5,16,15,0,0,0,0,0,4,16,14,0,0,0,0,0,1,13,16,1,0]],[1,[0,0,6,13,0,0,0,0,0,0,8,16,2,0,0,0,0,0,6,16,3,0,0,0,0,0,3,15,6,0,0,0,0,0,0,10,10,0,0,0,0,0,0,3,15,0,0,0,0,0,7,10,14,12,5,1,0,0,6,16,16,16,16,12]],[0,[0,0,0,10,11,1,0,0,0,0,1,15,8,8,0,0,0,5,4,10,0,12,0,0,0,7,8,10,0,7,5,0,0,6,10,0,0,2,9,0,0,1,13,0,0,2,11,0,0,0,6,11,4,10,11,0,0,0,0,9,15,14,5,0]],[1,[0,0,0,14,9,0,0,0,0,0,0,14,13,0,0,0,0,0,0,11,16,2,0,0,0,0,0,14,16,5,0,0,0,0,0,13,16,4,0,0,0,0,0,16,16,4,0,0,0,0,1,16,16,0,0,0,0,0,0,14,12,0,0,0]],[1,[0,0,0,12,10,0,0,0,0,0,0,14,16,2,0,0,0,0,0,13,16,0,0,0,0,0,0,11,16,3,0,0,0,0,0,10,16,3,0,0,0,0,0,11,16,2,0,0,0,0,0,14,16,2,0,0,0,0,0,11,14,0,0,0]],[1,[0,0,0,4,14,14,4,0,0,0,1,15,16,16,2,0,0,2,13,16,16,16,0,0,0,8,16,16,16,16,0,0,0,2,7,8,16,16,1,0,0,0,0,4,16,16,0,0,0,0,0,4,16,16,2,0,0,0,0,4,16,15,4,0]],[1,[0,0,0,5,15,13,1,0,0,0,2,14,16,14,0,0,0,1,13,16,16,12,0,0,0,9,16,14,16,6,0,0,0,3,5,6,16,4,0,0,0,0,0,8,16,2,0,0,0,0,0,9,16,3,0,0,0,0,0,4,15,13,1,0]],[1,[0,0,16,8,0,0,0,0,0,2,16,13,0,0,0,0,0,2,16,16,6,0,0,0,0,0,8,16,10,0,0,0,0,0,0,14,12,0,0,0,0,0,0,10,16,2,0,0,0,0,5,12,16,11,8,3,0,0,12,16,16,16,16,9]],[1,[0,0,0,14,10,0,0,0,0,3,14,16,13,0,0,0,2,16,16,16,5,0,0,0,1,11,14,15,1,0,0,0,0,0,8,16,1,0,0,0,0,0,7,16,1,0,0,0,0,0,1,15,5,0,0,0,0,0,0,13,13,0,0,0]],[0,[0,0,4,13,14,8,0,0,0,3,14,3,1,16,3,0,0,7,9,0,0,14,6,0,0,8,4,0,0,16,4,0,0,8,6,0,0,16,0,0,0,3,11,0,1,14,0,0,0,0,12,4,6,11,0,0,0,0,5,16,14,1,0,0]],[0,[0,0,5,16,15,4,0,0,0,3,15,13,13,12,0,0,0,7,14,1,0,16,5,0,0,12,9,0,1,11,10,0,0,10,10,0,0,7,13,0,0,6,15,0,0,8,12,0,0,1,14,7,6,15,11,0,0,0,5,15,16,14,3,0]],[0,[0,0,4,12,14,5,0,0,0,0,11,16,16,16,3,0,0,3,16,14,2,16,7,0,0,8,16,7,0,16,6,0,0,4,16,4,3,16,4,0,0,4,16,5,10,14,0,0,0,0,14,16,16,10,0,0,0,0,4,14,14,2,0,0]],[0,[0,0,5,12,9,1,0,0,0,0,14,14,13,13,0,0,0,3,12,1,1,13,4,0,0,7,8,0,0,6,8,0,0,8,8,0,0,5,8,0,0,5,10,0,0,11,4,0,0,1,15,9,11,13,0,0,0,0,7,15,12,2,0,0]],[0,[0,0,7,13,8,4,0,0,0,1,15,11,9,15,2,0,0,4,16,6,0,8,7,0,0,4,10,0,0,7,8,0,0,4,10,0,0,8,8,0,0,5,12,0,0,12,5,0,0,3,15,5,9,14,2,0,0,0,8,14,12,3,0,0]],[1,[0,0,0,16,11,0,0,0,0,0,2,16,16,2,0,0,0,0,3,16,16,6,0,0,0,0,3,16,15,2,0,0,0,0,2,16,16,2,0,0,0,0,4,16,15,0,0,0,0,0,1,16,15,1,0,0,0,0,0,12,16,2,0,0]],[1,[0,0,1,11,15,8,0,0,0,0,0,15,16,8,0,0,0,0,0,13,16,10,0,0,0,0,0,16,16,6,0,0,0,0,2,16,16,6,0,0,0,0,5,16,16,5,0,0,0,0,5,16,15,1,0,0,0,0,2,15,15,3,0,0]],[0,[0,0,6,14,13,3,0,0,0,0,14,10,7,13,0,0,0,4,13,0,0,12,3,0,0,5,11,0,0,7,6,0,0,4,11,0,0,4,8,0,0,2,12,0,0,6,6,0,0,0,12,8,2,14,2,0,0,0,4,15,16,9,0,0]],[0,[0,0,10,13,5,0,0,0,0,3,16,16,16,10,0,0,0,8,16,1,6,16,5,0,0,8,11,0,0,9,12,0,0,10,8,0,0,8,12,0,0,8,11,0,0,8,11,0,0,3,16,10,8,15,9,0,0,0,9,16,16,10,1,0]],[0,[0,0,1,15,11,1,0,0,0,0,9,12,8,12,0,0,0,1,15,1,6,16,2,0,0,2,12,0,1,11,6,0,0,5,10,0,0,11,4,0,0,2,13,0,0,10,3,0,0,0,13,2,3,13,3,0,0,0,1,13,16,15,1,0]],[0,[0,0,0,9,8,1,0,0,0,0,5,16,16,8,0,0,0,4,16,15,1,15,0,0,0,6,16,12,0,12,1,0,0,5,16,11,0,11,6,0,0,1,15,8,4,15,6,0,0,0,5,16,16,15,0,0,0,0,0,7,14,9,0,0]],[1,[0,0,1,14,14,2,0,0,0,0,1,14,16,3,0,0,0,0,0,10,16,2,0,0,0,0,0,11,16,5,0,0,0,0,0,15,16,5,0,0,0,0,0,15,16,5,0,0,0,0,0,10,16,12,1,0,0,0,0,14,16,11,0,0]],[1,[0,0,2,15,3,0,0,0,0,0,4,16,4,0,0,0,0,0,4,16,5,0,0,0,0,0,14,16,6,0,0,0,0,0,7,15,7,0,0,0,0,0,2,10,9,0,0,0,0,0,16,16,15,9,16,5,0,0,3,15,16,15,7,1]],[0,[0,0,0,16,11,1,0,0,0,0,13,16,10,9,0,0,0,2,16,11,1,14,2,0,0,3,16,1,0,8,7,0,0,4,13,0,0,8,9,0,0,3,16,1,0,10,9,0,0,0,10,8,3,16,4,0,0,0,1,11,16,13,1,0]],[0,[0,0,9,9,4,0,0,0,0,0,15,15,14,12,0,0,0,3,10,1,0,12,5,0,0,5,8,0,0,8,6,0,0,8,8,0,0,8,8,0,0,5,8,0,0,10,6,0,0,4,13,4,6,13,0,0,0,0,6,16,14,3,0,0]],[0,[0,0,6,14,13,1,0,0,0,3,16,10,5,11,0,0,0,5,16,0,0,13,0,0,0,6,12,0,0,12,3,0,0,7,12,0,0,13,3,0,0,3,11,0,5,12,0,0,0,0,13,4,15,4,0,0,0,0,5,16,6,0,0,0]],[0,[0,0,0,7,13,9,1,0,0,0,7,15,8,15,5,0,0,1,15,2,0,10,8,0,0,4,12,0,0,12,7,0,0,5,9,0,0,14,3,0,0,4,14,0,0,11,0,0,0,1,16,8,8,11,0,0,0,0,2,11,14,5,0,0]],[1,[0,0,0,0,7,16,6,0,0,0,0,4,16,16,4,0,0,2,11,15,16,16,7,0,0,10,16,13,10,16,4,0,0,1,3,0,4,16,5,0,0,0,0,0,7,16,7,0,0,0,0,0,9,16,8,0,0,0,0,0,9,16,6,0]],[1,[0,0,3,16,12,1,0,0,0,0,10,16,16,0,0,0,0,0,12,16,12,0,0,0,0,0,13,16,10,0,0,0,0,0,16,16,1,0,0,0,0,0,16,16,0,0,0,0,0,0,10,16,1,0,0,0,0,0,2,13,9,0,0,0]],[0,[0,0,2,14,13,2,0,0,0,0,11,16,15,13,0,0,0,0,13,13,1,16,3,0,0,0,12,13,0,15,6,0,0,1,16,7,1,16,4,0,0,1,16,5,8,16,1,0,0,0,15,13,15,13,0,0,0,0,3,15,15,2,0,0]],[0,[0,0,0,9,15,6,0,0,0,0,5,15,16,15,0,0,0,0,15,15,4,16,3,0,0,2,14,5,0,12,8,0,0,6,13,0,1,14,6,0,0,1,10,14,15,16,3,0,0,0,3,16,16,14,1,0,0,0,0,9,13,5,0,0]],[1,[0,0,0,11,9,0,0,0,0,0,0,11,14,0,0,0,0,0,0,11,13,0,0,0,0,0,0,15,13,0,0,0,0,0,0,13,13,0,0,0,0,0,0,13,9,0,0,0,0,0,0,10,10,0,0,0,0,0,0,9,11,0,0,0]],[0,[0,0,4,15,12,1,0,0,0,0,12,11,13,13,1,0,0,3,12,0,0,14,6,0,0,8,12,0,0,11,8,0,0,8,12,0,0,8,8,0,0,6,13,0,0,11,7,0,0,4,16,7,10,15,2,0,0,0,7,13,12,2,0,0]],[1,[0,0,4,16,15,4,0,0,0,0,8,16,16,4,0,0,0,0,12,16,13,0,0,0,0,2,16,16,10,0,0,0,0,3,16,16,8,0,0,0,0,2,16,16,12,0,0,0,0,0,9,16,16,4,0,0,0,0,3,12,14,11,0,0]],[1,[0,0,8,16,15,8,0,0,0,1,16,16,16,2,0,0,0,2,16,16,10,0,0,0,0,2,16,16,12,0,0,0,0,6,16,16,13,0,0,0,0,1,16,16,11,0,0,0,0,0,16,16,10,0,0,0,0,0,7,15,15,0,0,0]],[1,[0,0,1,15,13,0,0,0,0,0,1,16,16,5,0,0,0,0,7,16,16,0,0,0,0,0,13,16,13,0,0,0,0,7,16,16,13,0,0,0,0,1,11,16,13,0,0,0,0,0,2,16,16,0,0,0,0,0,1,14,16,3,0,0]],[1,[0,0,7,16,13,4,0,0,0,0,7,16,16,9,0,0,0,0,1,16,16,9,0,0,0,0,3,16,16,9,0,0,0,0,8,16,16,8,0,0,0,0,10,16,16,4,0,0,0,0,9,16,14,1,0,0,0,0,4,12,14,8,0,0]],[0,[0,0,7,16,15,1,0,0,0,5,16,13,16,8,0,0,0,9,11,0,4,16,4,0,0,12,8,0,0,11,11,0,0,11,8,0,0,8,12,0,0,8,13,0,0,12,10,0,0,2,16,9,12,15,3,0,0,0,8,16,13,5,0,0]],[0,[0,0,10,16,14,2,0,0,0,3,16,9,8,14,0,0,0,5,16,3,2,15,6,0,0,5,16,3,0,12,10,0,0,7,14,0,0,12,11,0,0,7,16,1,3,16,5,0,0,4,16,7,12,11,1,0,0,0,10,16,14,3,0,0]],[0,[0,0,2,14,9,1,0,0,0,1,12,12,11,8,0,0,0,4,14,1,0,13,3,0,0,8,13,0,0,10,6,0,0,5,16,1,0,8,9,0,0,0,16,0,0,11,9,0,0,0,13,11,10,15,4,0,0,0,3,15,16,5,0,0]],[0,[0,0,4,12,13,5,0,0,0,0,14,16,16,16,4,0,0,6,13,2,1,11,8,0,0,6,11,0,0,8,8,0,0,4,16,0,0,10,8,0,0,4,16,4,8,16,3,0,0,0,16,16,16,12,0,0,0,0,4,15,14,3,0,0]],[1,[0,0,0,0,5,15,3,0,0,0,0,3,15,16,4,0,0,3,13,16,14,16,1,0,0,2,7,4,8,16,0,0,0,0,0,0,8,14,0,0,0,0,0,0,7,16,1,0,0,0,0,0,9,16,6,0,0,0,0,0,8,15,2,0]],[0,[0,0,5,15,12,4,0,0,0,2,15,8,11,16,4,0,0,8,9,0,6,16,4,0,0,8,8,0,2,10,8,0,0,8,7,0,0,13,5,0,0,2,14,0,0,16,2,0,0,0,14,8,11,10,0,0,0,0,4,13,14,0,0,0]],[1,[0,0,10,9,0,0,0,0,0,0,8,16,2,0,0,0,0,0,8,16,6,0,0,0,0,0,5,16,13,1,0,0,0,0,1,5,14,6,0,0,0,0,0,0,8,11,0,0,0,0,8,12,9,16,6,4,0,0,7,16,16,16,16,14]],[1,[0,0,0,7,16,12,0,0,0,0,7,16,16,12,0,0,0,3,16,16,16,8,0,0,0,7,16,16,16,8,0,0,0,0,0,11,16,12,0,0,0,0,0,7,16,15,0,0,0,0,0,6,16,16,5,0,0,0,0,6,15,15,2,0]],[0,[0,0,9,16,11,0,0,0,0,1,16,13,15,7,0,0,0,7,16,6,4,16,3,0,0,9,14,0,0,11,10,0,0,8,13,0,0,7,13,0,0,7,13,0,0,7,16,0,0,3,16,7,7,15,6,0,0,0,9,16,16,10,0,0]],[0,[0,0,4,12,5,0,0,0,0,0,12,14,15,7,0,0,0,2,14,1,2,16,0,0,0,4,8,0,0,10,4,0,0,7,8,0,0,6,8,0,0,4,11,0,0,5,8,0,0,0,14,11,3,13,5,0,0,0,2,11,16,11,0,0]],[0,[0,0,3,12,7,0,0,0,0,0,14,12,12,4,0,0,0,2,14,0,1,13,0,0,0,1,12,0,0,7,5,0,0,2,13,0,0,2,10,0,0,0,15,3,0,3,14,0,0,0,7,12,8,11,12,0,0,0,2,11,16,11,2,0]],[1,[0,0,0,14,16,15,11,0,0,0,2,16,16,16,10,0,0,0,4,16,16,16,4,0,0,0,12,16,16,12,0,0,0,0,12,16,16,6,0,0,0,0,14,16,16,6,0,0,0,0,11,16,15,2,0,0,0,0,1,15,15,1,0,0]],[0,[0,0,5,16,15,1,0,0,0,1,15,9,10,12,0,0,0,3,16,1,0,16,4,0,0,6,16,0,0,11,6,0,0,3,16,1,0,11,8,0,0,4,16,4,3,15,4,0,0,1,13,13,13,14,1,0,0,0,4,13,14,1,0,0]],[1,[0,0,7,14,2,0,0,0,0,0,2,16,6,0,0,0,0,0,2,15,9,0,0,0,0,0,2,16,12,0,0,0,0,0,2,16,16,5,0,0,0,0,0,3,13,13,0,0,0,0,6,12,14,16,12,5,0,0,5,16,16,16,16,15]],[1,[0,0,1,14,2,0,0,0,0,0,0,16,5,0,0,0,0,0,0,14,10,0,0,0,0,0,0,11,16,1,0,0,0,0,0,3,14,6,0,0,0,0,0,0,8,12,0,0,0,0,10,14,13,16,8,3,0,0,2,11,12,15,16,15]],[0,[0,0,0,10,13,3,0,0,0,0,8,16,14,12,0,0,0,3,16,13,0,14,1,0,0,5,16,6,0,14,5,0,0,6,16,0,0,15,4,0,0,2,13,1,5,16,4,0,0,0,10,16,16,14,1,0,0,0,2,11,13,6,0,0]],[0,[0,0,9,15,6,0,0,0,0,2,16,16,16,7,0,0,0,4,14,5,11,13,0,0,0,7,12,0,0,12,4,0,0,8,11,0,0,7,5,0,0,4,13,1,1,10,6,0,0,2,16,15,15,14,1,0,0,0,8,15,11,4,0,0]],[0,[0,0,12,9,12,1,0,0,0,0,14,16,16,8,0,0,0,3,16,9,3,15,2,0,0,4,16,1,0,16,5,0,0,5,12,0,0,16,5,0,0,3,14,1,4,16,4,0,0,0,15,12,14,14,0,0,0,0,7,12,12,2,0,0]],[1,[0,0,11,15,12,1,0,0,0,0,7,16,16,7,0,0,0,0,12,16,16,16,1,0,0,0,13,16,16,13,2,0,0,0,14,16,16,4,0,0,0,2,16,16,14,0,0,0,0,0,14,16,14,0,0,0,0,0,8,16,13,1,0,0]],[1,[0,0,2,14,15,4,0,0,0,0,2,16,16,11,0,0,0,0,2,16,16,10,0,0,0,0,5,16,16,7,0,0,0,0,14,16,14,2,0,0,0,4,16,16,8,0,0,0,0,3,15,16,8,0,0,0,0,0,5,15,13,2,0,0]],[0,[0,0,1,9,15,11,0,0,0,0,11,16,8,14,6,0,0,2,16,10,0,9,9,0,0,1,16,4,0,8,8,0,0,4,16,4,0,8,8,0,0,1,16,5,1,11,3,0,0,0,12,12,10,10,0,0,0,0,1,10,13,3,0,0]],[1,[0,0,3,15,5,0,0,0,0,0,5,16,10,0,0,0,0,0,6,16,7,0,0,0,0,2,12,16,9,0,0,0,0,8,16,15,14,0,0,0,0,0,6,3,16,6,0,0,0,0,6,8,12,15,12,10,0,0,2,13,16,16,15,11]],[0,[0,0,2,15,13,0,0,0,0,0,13,16,16,9,0,0,0,5,16,9,6,16,4,0,0,5,16,3,1,14,7,0,0,6,16,4,0,16,8,0,0,3,16,12,6,16,12,0,0,0,14,16,16,16,4,0,0,0,2,13,15,8,0,0]],[1,[0,0,0,13,9,0,0,0,0,0,0,14,15,1,0,0,0,0,0,13,16,0,0,0,0,0,0,11,16,0,0,0,0,0,0,10,16,2,0,0,0,0,0,14,16,1,0,0,0,0,0,15,16,1,0,0,0,0,0,12,15,0,0,0]],[0,[0,0,1,13,10,0,0,0,0,7,16,16,16,7,0,0,0,8,16,13,10,15,0,0,0,8,16,2,2,15,3,0,0,5,15,2,0,12,7,0,0,1,15,6,2,16,3,0,0,0,11,15,13,16,0,0,0,0,1,15,14,8,0,0]],[0,[0,0,6,16,12,1,0,0,0,3,16,5,9,13,0,0,0,5,12,0,0,12,6,0,0,8,14,2,0,7,8,0,0,7,12,2,0,4,8,0,0,4,12,0,0,9,7,0,0,3,16,5,7,14,2,0,0,0,7,16,13,3,0,0]],[0,[0,0,6,15,13,2,0,0,0,1,15,10,11,14,0,0,0,2,16,3,1,16,4,0,0,4,12,0,1,14,4,0,0,4,10,0,0,15,3,0,0,4,12,0,0,15,3,0,0,1,13,9,11,16,2,0,0,0,4,12,14,5,0,0]],[1,[0,0,8,6,0,0,0,0,0,0,6,14,0,0,0,0,0,0,6,16,3,0,0,0,0,0,10,16,9,0,0,0,0,0,1,6,16,2,0,0,0,0,0,0,13,7,0,0,0,0,4,8,14,14,8,4,0,0,9,16,16,16,16,13]],[0,[0,0,4,15,11,1,0,0,0,2,14,14,16,8,0,0,0,8,15,2,3,13,0,0,0,4,16,0,0,12,7,0,0,7,16,0,0,12,8,0,0,3,16,6,1,14,9,0,0,0,15,16,16,16,2,0,0,0,4,13,14,6,0,0]],[1,[0,0,1,16,11,0,0,0,0,0,0,15,16,1,0,0,0,0,0,15,14,0,0,0,0,0,2,16,14,0,0,0,0,0,1,16,15,0,0,0,0,0,0,14,13,0,0,0,0,0,0,13,10,0,0,0,0,0,0,12,11,0,0,0]],[1,[0,0,3,16,11,0,0,0,0,0,0,16,16,6,0,0,0,0,0,13,16,7,0,0,0,0,0,11,16,10,0,0,0,0,0,12,16,6,0,0,0,0,3,16,16,2,0,0,0,0,5,16,15,0,0,0,0,0,3,13,15,0,0,0]],[1,[0,0,10,13,1,0,0,0,0,0,7,16,5,0,0,0,0,0,6,16,6,0,0,0,0,0,6,16,13,0,0,0,0,0,0,6,16,2,0,0,0,0,0,3,16,8,0,0,0,0,7,11,16,14,9,4,0,0,6,15,13,14,16,15]],[0,[0,0,0,10,9,0,0,0,0,0,3,15,13,5,0,0,0,0,13,13,1,13,0,0,0,0,16,7,0,16,0,0,0,0,16,11,3,15,0,0,0,0,14,7,16,12,0,0,0,0,9,13,15,6,0,0,0,0,0,13,10,0,0,0]],[0,[0,0,3,13,13,3,0,0,0,0,14,8,7,15,1,0,0,3,16,0,0,9,6,0,0,6,13,0,0,4,8,0,0,4,9,0,0,4,8,0,0,1,13,0,0,5,8,0,0,0,14,7,0,11,4,0,0,0,3,15,16,14,0,0]],[1,[0,0,1,15,15,2,0,0,0,0,0,12,16,7,0,0,0,0,0,14,16,5,0,0,0,0,0,13,16,2,0,0,0,0,2,16,13,0,0,0,0,0,6,16,13,0,0,0,0,0,6,16,11,0,0,0,0,0,1,14,16,7,0,0]],[1,[0,0,0,2,16,16,2,0,0,0,0,4,16,16,2,0,0,1,4,12,16,12,0,0,0,7,16,16,16,12,0,0,0,0,3,10,16,14,0,0,0,0,0,8,16,12,0,0,0,0,0,6,16,16,2,0,0,0,0,2,12,15,4,0]],[1,[0,0,0,15,11,0,0,0,0,0,6,16,16,2,0,0,0,0,10,16,16,1,0,0,0,2,16,16,16,3,0,0,0,7,16,16,14,0,0,0,0,0,3,15,10,0,0,0,0,0,0,15,7,0,0,0,0,0,0,14,4,0,0,0]],[0,[0,0,3,11,6,0,0,0,0,0,10,14,16,2,0,0,0,3,15,1,11,11,0,0,0,4,12,0,2,16,2,0,0,7,12,0,0,12,8,0,0,4,14,0,1,15,8,0,0,2,15,14,15,15,1,0,0,0,5,13,14,5,0,0]],[1,[0,0,5,15,2,0,0,0,0,0,1,16,8,0,0,0,0,0,0,14,12,0,0,0,0,0,2,16,16,3,0,0,0,0,2,9,14,6,0,0,0,0,0,0,6,13,0,0,0,0,2,10,12,16,4,4,0,0,4,15,16,16,16,16]],[0,[0,0,5,16,14,1,0,0,0,0,14,14,14,9,0,0,0,1,15,6,1,12,1,0,0,3,16,1,0,10,4,0,0,5,16,5,0,11,2,0,0,2,16,2,3,16,0,0,0,0,11,13,14,12,0,0,0,0,3,15,15,5,0,0]],[0,[0,0,4,16,16,4,0,0,0,0,10,15,12,14,0,0,0,2,11,0,0,9,6,0,0,5,6,0,0,4,5,0,0,4,9,0,0,7,4,0,0,4,10,0,2,14,0,0,0,0,14,15,16,8,0,0,0,0,4,13,10,0,0,0]],[1,[0,0,1,12,16,8,0,0,0,2,13,16,16,8,0,0,0,13,16,14,16,12,0,0,0,11,6,7,16,2,0,0,0,0,0,11,16,1,0,0,0,0,0,13,13,0,0,0,0,0,0,15,13,0,0,0,0,0,0,13,13,0,0,0]],[1,[0,0,0,0,5,15,6,0,0,0,0,4,15,16,4,0,0,3,11,16,10,16,4,0,0,4,11,3,0,16,4,0,0,0,0,0,1,16,4,0,0,0,0,0,3,16,3,0,0,0,0,0,5,16,4,0,0,0,0,0,6,15,4,0]],[1,[0,0,1,12,11,1,0,0,0,0,1,16,16,4,0,0,0,0,3,16,15,2,0,0,0,0,9,16,12,0,0,0,0,0,12,16,5,0,0,0,0,0,14,16,6,0,0,0,0,0,9,16,8,0,0,0,0,0,2,11,13,1,0,0]],[1,[0,0,0,3,12,12,2,0,0,0,7,15,16,16,0,0,0,4,15,9,14,16,3,0,0,2,0,0,14,16,0,0,0,0,0,0,14,16,0,0,0,0,0,0,15,13,0,0,0,0,0,0,16,14,1,0,0,0,0,3,16,13,2,0]],[1,[0,0,1,15,14,1,0,0,0,2,13,16,16,3,0,0,0,5,16,16,16,4,0,0,0,4,16,16,16,1,0,0,0,0,7,16,13,0,0,0,0,0,5,16,11,0,0,0,0,0,4,16,10,0,0,0,0,0,2,16,11,0,0,0]],[1,[0,0,6,12,11,0,0,0,0,0,12,16,15,0,0,0,0,0,13,16,14,2,0,0,0,1,15,16,11,2,0,0,0,0,9,16,10,0,0,0,0,0,9,16,14,5,0,0,0,0,10,16,16,14,0,0,0,0,4,11,12,8,0,0]],[0,[0,0,7,11,3,1,0,0,0,1,14,16,13,13,0,0,0,3,16,12,1,6,6,0,0,4,10,4,0,4,8,0,0,8,8,0,0,11,5,0,0,7,9,0,2,14,0,0,0,1,12,4,12,10,0,0,0,0,6,14,9,0,0,0]],[1,[0,0,1,10,15,11,7,0,0,0,5,16,16,16,11,0,0,0,6,16,16,16,6,0,0,0,12,16,16,12,0,0,0,2,16,16,16,6,0,0,0,2,12,16,12,0,0,0,0,0,9,16,16,7,0,0,0,0,3,12,16,2,0,0]],[1,[0,0,0,4,14,14,5,0,0,0,0,9,16,16,7,0,0,0,5,15,16,15,3,0,0,4,15,16,16,12,0,0,0,5,16,16,16,12,0,0,0,0,0,12,16,13,1,0,0,0,0,8,16,16,7,0,0,0,0,4,14,15,6,0]],[0,[0,2,0,8,9,0,0,0,0,13,5,14,8,7,0,0,0,12,5,2,0,9,0,0,0,7,5,0,0,3,5,0,0,3,10,0,0,2,10,0,0,1,13,0,0,1,12,0,0,0,5,13,5,9,13,0,0,0,0,9,16,16,7,0]],[0,[0,0,7,12,13,2,0,0,0,0,14,13,8,13,0,0,0,3,16,1,0,11,2,0,0,4,14,0,0,5,8,0,0,5,8,0,0,5,8,0,0,4,16,0,2,14,7,0,0,2,16,10,14,15,1,0,0,0,6,14,14,4,0,0]]],"prefix":"\"\"\"Four pixels, two digits. Run with Python, NumPy and scikit-learn.\n\nData: E. Alpaydin and C. Kaynak (1998), UCI, doi:10.24432/C50P49.\nCC BY 4.0. Subset, split and features differ from the original dataset.\n\"\"\"\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\n\ndef split_digits():\n    digits = load_digits(n_class=2)\n    return train_test_split(\n        digits.images, digits.target, test_size=100,\n        random_state=42, stratify=digits.target\n    )\n\n\ndef center_ink(image):\n    return image[3:5, 3:5].mean()\n\n\ndef fit(images, labels):\n    ink = np.array([center_ink(image) for image in images])\n    avg_zero = ink[labels == 0].mean()\n    avg_one = ink[labels == 1].mean()\n    return avg_zero, avg_one\n\n\n","suffix":"def main():\n    train, test, train_y, test_y = split_digits()\n    avg_zero, avg_one = fit(train, train_y)\n    guesses = np.array([predict(center_ink(image), avg_zero, avg_one) for image in test])\n    print(f\"Training means: 0 = {avg_zero:.2f}, 1 = {avg_one:.2f}\")\n    print(f\"Always zero: {(test_y == 0).sum()}/{len(test)}\")\n    print(f\"Four pixels: {(guesses == test_y).sum()}/{len(test)}\")\n    for i in np.flatnonzero(guesses != test_y):\n        print(f\"Image {i}: mean {center_ink(test[i]):.2f}, guess {guesses[i]}, label {test_y[i]}\")\n        for row in test[i]:\n            print(\"\".join(\" .:-=+*#@\"[int(value) // 2] * 2 for value in row))\n\n\nif __name__ == \"__main__\":\n    main()\n"}</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const start = document.documentElement.cloneNode(true);
+  const data = JSON.parse($('data').textContent);
+  const frozen = Boolean(data.model);
+  const averages = data.train.map(group => group.reduce((s,n) => s+n,0)/(4*group.length));
+  const baseline = data.test.filter(([label]) => label === 0).length;
+  const centerSum = pixels => pixels[27] + pixels[28] + pixels[35] + pixels[36];
+  const samples = [0, 1].map(y => data.test.find(([target, pixels]) =>
+    target === y && (y ? centerSum(pixels) >= 48 : centerSum(pixels) <= 8)));
+  const ruleKey = 'ml-reader-01-v1';
+  const en = (new URLSearchParams(location.search).get('lang') || data.lang) === 'en';
+  const t = (zh, english) => en ? english : zh;
+  document.documentElement.lang = t('zh-CN', 'en');
+  if (en) {
+    document.title = 'Handwritten digit reader · 01';
+    for (const node of document.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+    $('back').href = 'https://nevvbeans.github.io/en/ml/01/';
+    $('paper').setAttribute('aria-label','Drawing pad');
+    $('rule').setAttribute('aria-label','Condition for returning 0');
+  }
+  $('lang').onclick = () => {
+    const link = new URL(location.href);
+    link.searchParams.set('lang', en ? 'zh' : 'en');
+    location.href = link.href;
+  };
+  if (frozen) {
+    $('edit').hidden = true;
+    $('frozen').hidden = false;
+    $('desk').className = 'portable';
+    $('drawStep').hidden = $('saveStep').hidden = $('html').hidden = true;
+    $('lead').textContent = t('画一个数字，看中央四格如何决定预测。', 'Draw a digit to see how four pixels determine its class.');
+    $('saveTitle').textContent = t('在 Python 里复跑', 'Reproduce in Python');
+    $('pythonSource').textContent = data.model.source;
+    $('about').textContent = t('这个离线文件保留了判断规则，手写笔迹不会上传。','This offline file contains the rule. Drawings stay on the device.');
+  }
+  $('centers').textContent = t('训练 260 张 · 0 的代表值 ', '260 training images · 0 → ') + averages[0].toFixed(2)
+    + t('，1 的代表值 ', ', 1 → ') + averages[1].toFixed(2);
+
+  // Each permitted comparison produces a table for all 65 possible four-pixel sums.
+  // There is no execution of learner-supplied JavaScript or arbitrary Python.
+  const operators = new Map([
+    ['<', (a,b) => a<b], ['<=', (a,b) => a<=b], ['>', (a,b) => a>b],
+    ['>=', (a,b) => a>=b], ['==', (a,b) => a===b], ['!=', (a,b) => a!==b]
+  ]);
+  function parse(text) {
+    const expr = text.trim().replaceAll('＜','<').replaceAll('＞','>').replaceAll('≤','<=').replaceAll('≥','>=');
+    const match = /^(d0|d1)\s*(<=|>=|<|>|==|!=)\s*(d0|d1)$/.exec(expr);
+    if (!match || match[1] === match[3]) return null;
+    const [,a,op,b] = match;
+    const condition = [a,op,b].join(' ');
+    const table = Array.from({length:65}, (_,s) => {
+      const distance = {d0:Math.abs(s/4-averages[0]), d1:Math.abs(s/4-averages[1])};
+      return operators.get(op)(distance[a],distance[b]) ? 0 : 1;
+    });
+    const source = 'def predict(ink, avg_zero, avg_one):\n    d0 = abs(ink - avg_zero)\n    d1 = abs(ink - avg_one)\n    return 0 if ' + condition + ' else 1';
+    return {table,source,condition};
+  }
+  let model = data.model || null;
+  let score = baseline, errors = [], currentError = -1, image = null, label = null;
+  const classify = pixels => model ? model.table[centerSum(pixels)] : 0;
+  const cells = data.test.map(() => $('cells').appendChild(document.createElement('i')));
+  function report() {
+    errors = [];
+    currentError = -1;
+    data.test.forEach(([y,pixels], i) => {
+      const hit = classify(pixels) === y;
+      cells[i].className = hit ? '' : 'miss';
+      if (!hit) errors.push(i);
+    });
+    score = data.test.length - errors.length;
+    $('score').textContent = score + '/' + data.test.length;
+    $('base').textContent = model ? t('全猜 0 得 ', 'Baseline ') + baseline : t('起点 · 全猜 0', 'Baseline · all zeros');
+    $('gain').textContent = !model ? '' : score === baseline ? t('与起点持平', 'Same as baseline') :
+      (score > baseline ? '+' : '−') + Math.abs(score-baseline) + t(' 张', ' correct');
+    $('gain').style.color = score < baseline ? 'var(--rust)' : 'var(--sea)';
+    $('hits').textContent = t('答对 ', 'Correct ') + score;
+    $('misses').textContent = t('答错 ', 'Missed ') + errors.length;
+    $('next').disabled = !errors.length;
+    $('next').textContent = t('看一张错图 →', 'Inspect a miss →');
+    showGuess();
+  }
+  function message(str, cls='') {
+    $('feedback').textContent = str;
+    $('feedback').className = cls;
+  }
+  function allowSave(ready) {
+    for (const id of ['html','python','copy']) $(id).disabled = !ready;
+    $('saved').textContent = '';
+    $('download-note').textContent = frozen ? t('安装 NumPy 和 scikit-learn 后运行 python my_reader.py。','Install NumPy and scikit-learn, then run python my_reader.py.') : ready ?
+      t('HTML 双击就能离线玩。Python 文件保留这条判断，可继续修改。','Open the HTML file offline or edit the exported Python code.') :
+      t('填好条件并试跑一次，就可以保存这版程序。','Enter a comparison and run it to enable downloads.');
+  }
+  function run(nextModel, restored=false) {
+    model = nextModel;
+    if (!frozen) $('rule').value = model ? model.condition : '';
+    $('rule').removeAttribute('aria-invalid');
+    allowSave(Boolean(model));
+    report();
+    if (frozen) return;
+    if (!model) {
+      message(t('先用 d0 和 d1 写一个比较式，例如用 < 或 >。', 'Compare d0 and d1 using a sign such as < or >.'));
+    } else if (score > baseline) {
+      message((restored ? t('上次的结果。','Last run. ') : '') +
+        t('多认对了 ','That’s ') + (score-baseline) + t(' 张！现在用自己的笔迹试试。',' more correct! Try your handwriting.'), 'pass');
+    } else if (score < baseline) {
+      message(t('再想一想，离 0 更近时，d0 应该更大还是更小？','When the digit is closer to 0, should d0 be larger or smaller?'),'warn');
+    } else {
+      message(t('看看两种样本，判断条件有没有让预测发生变化？','Compare the two samples. Does the rule ever switch its answer?'));
+    }
+    if (restored) return;
+    try {
+      if (model) localStorage.setItem(ruleKey, JSON.stringify({condition:model.condition, score}));
+      else localStorage.removeItem(ruleKey);
+    } catch {}
+  }
+  $('code').onsubmit = event => {
+    event.preventDefault();
+    const result = parse($('rule').value);
+    if (!result) {
+      allowSave(false);
+      $('rule').setAttribute('aria-invalid','true');
+      message(t('只填比较条件，用一个符号连接 d0 和 d1。下方仍是上次的结果。','Only compare d0 and d1 with one operator. The previous score is still shown.'),'warn');
+      $('rule').focus();
+      return;
+    }
+    run(result);
+  };
+  $('rule').oninput = () => {
+    $('rule').removeAttribute('aria-invalid');
+    allowSave(false);
+    message(t('尚未试跑。按回车更新成绩和手写板。','Press Enter to apply the edit and update the score.'));
+  };
+  $('reset').onclick = () => {
+    run(null);
+    $('rule').focus();
+  };
+
+  const pen = $('paper').getContext('2d', {willReadFrequently:true});
+  const size = $('paper').width;
+  const low = document.createElement('canvas');
+  low.width = low.height = 32;
+  const grid = low.getContext('2d',{willReadFrequently:true});
+  function cellColor(v) {
+    return 'rgba(21,53,69,' + v/16 + ')';
+  }
+  function paint(ctx, pixels, scale, x=0) {
+    ctx.clearRect(x,0,scale*8,scale*8);
+    pixels.forEach((v,i) => {
+      ctx.fillStyle = cellColor(v);
+      ctx.fillRect(x+(i%8)*scale,Math.floor(i/8)*scale,scale,scale);
+    });
+  }
+  const pair = $('pair').getContext('2d');
+  paint(pair,samples[0][1],1);
+  paint(pair,samples[1][1],1,11);
+  function showGuess() {
+    const ctx = $('mini').getContext('2d');
+    ctx.clearRect(0,0,80,80);
+    if (image) paint(ctx,image,10);
+    ctx.strokeStyle='#cf6622';
+    ctx.lineWidth=2;
+    ctx.strokeRect(30,30,20,20);
+    $('guess').textContent = image ? classify(image) : '–';
+    $('mean').textContent = t('中央均值 ', 'Mean ') + (image ? (centerSum(image)/4).toFixed(2) : '–');
+    $('dist').textContent = image ? averages.map((n,i) => 'd'+i+' '+Math.abs(centerSum(image)/4-n).toFixed(2)).join(' · ') : 'd0 – · d1 –';
+    $('ghost').hidden = Boolean(image);
+    $('paperNote').textContent = !image ? t('试着让笔画穿过橙框，再把它写偏。','Try crossing the orange square, then move the stroke.') :
+      label !== null ? (label === classify(image) ? t('认对了。','Correct. ') : t('认错了。','Missed. ')) +
+        t('真实标签是 ', 'Actual label ') + label + (currentError >= 0 ? t(' · 错例 ',' · Miss ') + (currentError+1) + '/' + errors.length : '') :
+        !model ? t('尚未填写规则，程序总是猜 0。','The baseline always guesses 0.') :
+        t('只在 0 和 1 里选。试试换个位置写。','This reader only knows 0 and 1. Try shifting the stroke.');
+  }
+  function forgetSelection() {
+    currentError = -1;
+    for (const node of cells) node.classList.remove('chosen');
+    $('next').textContent = t('看一张错图 →', 'Inspect a miss →');
+  }
+  function showImage(entry) {
+    [label,image] = entry;
+    paint(pen,image,size/8);
+    showGuess();
+  }
+  $('next').onclick = () => {
+    if (!errors.length) return;
+    if (currentError >= 0) cells[errors[currentError]].classList.remove('chosen');
+    currentError = (currentError+1) % errors.length;
+    cells[errors[currentError]].classList.add('chosen');
+    $('next').textContent = t('下一张错图 →', 'Next miss →');
+    showImage(data.test[errors[currentError]]);
+    if (matchMedia('(max-width:720px)').matches) $('board').scrollIntoView({block:'nearest'});
+  };
+  [0,1].forEach(y => $('sample'+y).onclick = () => {
+    forgetSelection();
+    showImage(samples[y]);
+  });
+  function clear() {
+    forgetSelection();
+    pen.clearRect(0,0,size,size);
+    label = image = null;
+    showGuess();
+  }
+  $('clear').onclick = clear;
+  function readDrawing() {
+    grid.clearRect(0,0,32,32);
+    grid.drawImage($('paper'),0,0,32,32);
+    const rgba = grid.getImageData(0,0,32,32).data;
+    image = new Array(64).fill(0);
+    for (let i=0; i<1024; i++) {
+      if (rgba[4*i+3] >= 128) image[Math.floor(i/128)*8+Math.floor((i%32)/4)]++;
+    }
+    showGuess();
+  }
+  let pointer = null;
+  function xy(event) {
+    const r = $('paper').getBoundingClientRect();
+    return [(event.clientX-r.left)*size/r.width,(event.clientY-r.top)*size/r.height];
+  }
+  $('paper').onpointerdown = event => {
+    if (pointer !== null || event.button !== 0) return;
+    if (label !== null) clear();
+    pointer = event.pointerId;
+    $('paper').setPointerCapture(pointer);
+    const [x,y] = xy(event);
+    pen.beginPath();
+    pen.strokeStyle='#153545';
+    pen.lineWidth=58;
+    pen.lineCap=pen.lineJoin='round';
+    pen.moveTo(x,y);
+    pen.lineTo(x+.01,y+.01);
+    pen.stroke();
+    readDrawing();
+  };
+  $('paper').onpointermove = event => {
+    if (pointer !== event.pointerId) return;
+    pen.lineTo(...xy(event));
+    pen.stroke();
+    readDrawing();
+  };
+  $('paper').onpointerup = $('paper').onpointercancel = $('paper').onlostpointercapture = event => {
+    if (event.pointerId === pointer) pointer = null;
+  };
+
+  function download(name, type, content) {
+    const url = URL.createObjectURL(new Blob([content], {type:type+';charset=utf-8'}));
+    const a = document.createElement('a');
+    a.download = name;
+    a.href = url;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  $('html').onclick = () => {
+    if (!model) return;
+    // Start from the unedited template. Only the validated rule and its table
+    // enter the file, never the contents of the drawing pad or browser state.
+    const page = start.cloneNode(true);
+    const out = {...data, model, lang:t('zh','en')};
+    page.querySelector('#data').textContent = JSON.stringify(out).replaceAll('<','\\u003c');
+    download('my-reader.html','text/html','<!doctype html>\n'+page.outerHTML);
+    $('saved').textContent = t('已生成 my-reader.html。打开下载的文件，断网也能试写。','Created my-reader.html. Open the download to draw offline.');
+  };
+  $('python').onclick = () => {
+    if (!model) return;
+    download('my_reader.py','text/plain',data.prefix+model.source+'\n\n\n'+data.suffix);
+    $('saved').textContent = t('代码已生成。在下载目录运行 python my_reader.py。','Run python my_reader.py in your downloads directory.');
+  };
+  $('copy').onclick = async () => {
+    if (!model) return;
+    const text = t('第 01 站 · 手写数字识别器','01 · Handwritten digit reader') + '\n' +
+      model.source + '\n' + t('练习集 ','Practice set ') + score + '/100 · ' + t('全猜 0 ','All zeros ') + baseline +
+      '/100 · ' + t('错图编号 ','Missed indices ') + errors.join(', ');
+    try {
+      await navigator.clipboard.writeText(text);
+      $('saved').textContent=t('已复制判断规则、成绩和错图编号。','Rule, score and missed indices copied.');
+    } catch {
+      $('saved').textContent=t('请手动复制下面的结果。','Copy the text below.');
+      const box = document.createElement('textarea');
+      box.value=text;
+      box.rows=7;
+      box.style.width='100%';
+      box.readOnly=true;
+      $('saved').append(box);
+      box.focus();
+      box.select();
+    }
+  };
+  if (!frozen) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ruleKey));
+      if (typeof saved?.condition === 'string') model = parse(saved.condition);
+    } catch {}
+  }
+  run(model,true);
+})();
+</script>
+</body>
+</html>

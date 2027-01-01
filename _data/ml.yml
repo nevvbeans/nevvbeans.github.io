@@ -8,14 +8,17 @@
       zh: 监督学习到底在学什么？
       en: What is supervised learning?
       topic: [分类与回归, Classification and regression]
+      project: [手写 0 / 1 识别器, 0/1 digit reader]
     - id: "02"
       zh: 给一张新图找个邻居，认出 0 到 9
       en: Reading all ten digits by finding the closest match
       topic: [最近邻识别, Nearest neighbors]
+      project: [十个数字识别器, Ten-digit reader]
     - id: "03"
       zh: 准确率 98.6%，剩下五张错在哪儿？
       en: 98.6% accuracy. What went wrong on the other five?
       topic: [模型评估, Model evaluation]
+      project: [错图分析报告, Error report]
 - key: training
   number: [第二章, Chapter 2]
   subject: [模型训练, Model training]
@@ -26,14 +29,17 @@
       zh: 送三公里的外卖要多久？
       en: How long does a three-kilometer delivery take?
       topic: [线性回归, Linear regression]
+      project: [外卖用时估算器, Delivery time estimator]
     - id: "05"
       zh: 一次调多少，才能让预测更准？
       en: How big should each step be?
       topic: [梯度下降, Gradient descent]
+      project: [误差变化曲线, Training curves]
     - id: "06"
       zh: 神经网络能赢过最近邻吗？
       en: Can a neural network beat nearest neighbors?
       topic: [神经网络, Neural networks]
+      project: [神经网络识别器, Neural digit reader]
 - key: reinforcement
   number: [第三章, Chapter 3]
   subject: [强化学习, Reinforcement learning]
@@ -44,10 +50,12 @@
       zh: 机器人得了高分，为什么没送到货？
       en: A high score and an undelivered parcel
       topic: [Q-learning 与奖励设计, Q-learning and reward design]
+      project: [送货机器人, Delivery robot]
     - id: "08"
       zh: 换一张地图，它还会走吗？
       en: What happens when the map changes?
       topic: [游戏智能体, Game agents]
+      project: [自制寻路关卡, Custom game level]
 - key: extras
   subject: [自由探索, Further experiments]
   chapters:
@@ -55,11 +63,14 @@
       zh: 把答案藏起来，看看笔迹能分成几组
       en: Grouping handwriting without labels
       topic: [无监督聚类, Unsupervised clustering]
+      project: [笔迹分组图, Handwriting clusters]
     - id: "B"
       zh: 用六部电影决定今晚看什么
       en: Picking tonight’s film from six past choices
       topic: [推荐系统, Recommendations]
+      project: [电影推荐清单, Film shortlist]
     - id: "C"
       zh: 同时跑一千个机器人会快多少？
       en: How fast can a thousand robots run together?
       topic: [并行环境, Parallel environments]
+      project: [并行测速图, Throughput chart]

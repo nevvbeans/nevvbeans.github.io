@@ -45,6 +45,9 @@
 .ml-outline ol { margin: 0; padding: 0 0 0 2em; list-style: none }
 .ml-outline li { display: flex; gap: .95em; align-items: baseline; min-height: 1.78em; font-size: .96em; line-height: 1.78 }
 .ml-outline li a { text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
+.ml-project { color: var(--quiet); font-size: .94em; margin-left: .17em }
+.ml-project [aria-hidden] { margin-right: .15em }
+.ml-project [data-last-try] { font-size: .95em; margin-left: .35em; white-space: nowrap; font-variant-numeric: tabular-nums }
 .ml-no { width: 2ch; flex: none; color: var(--quiet); font: .91em/1.6 ui-monospace, Consolas, monospace }
 .ml-outline li:target, .ml-outline section:target h2 { color: var(--accent) }
 .ml-aims { display: grid; grid-template-columns: max-content 1fr; gap: .52em 1.25em; align-items: baseline; margin: 1.5em 0; font-size: .96em; line-height: 1.75 }

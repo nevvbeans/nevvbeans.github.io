@@ -42,6 +42,8 @@ category: 学习记录
 
 [配套学习仓库](https://github.com/nevvbeans/ml-notes)按课放置可编辑的 Markdown 笔记、Python 和 Notebook。修改第一课时，同步核对两个仓库的 `orders.py` 和 `digits.py`、网页实验与 Notebook 的输出。公开仓库只放课件和实验，学习进度单独保存。
 
+每一课在 `_data/ml.yml` 的 `project` 字段写明最终能保存或演示的作品。第 01 课的 `ml/01/reader.html` 是配套仓库 `01-supervised-learning/reader_build.py` 生成的空白练习页，含完整的手写板和固定样本，可离线打开。更新时复制该脚本生成的 `build/reader.html`。最近一次试跑成绩只在当前浏览器保存。
+
 ## 站点
 
 - 站名、署名和简介在 `_config.yml`，自我介绍在 `about.html`。

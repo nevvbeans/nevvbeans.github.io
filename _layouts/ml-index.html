@@ -38,11 +38,23 @@ layout: default
           {% assign note = notes | where: 'lesson', chapter.id | first %}
           <li id="lesson-{{ chapter.id }}">
             <span class="ml-no">{{ chapter.id }}</span>
-            {% if note %}
-              <a href="{{ note.url }}?view=v1" data-plain-href="{{ note.url }}" title="{{ note.title | escape }}">{{ chapter.topic[col] }}</a>
-            {% else %}
-              <span>{{ chapter.topic[col] }}</span>
-            {% endif %}
+            <div>
+              {% if note %}
+                <a class="ml-topic" href="{{ note.url }}?view=v1" data-plain-href="{{ note.url }}" title="{{ note.title | escape }}">{{ chapter.topic[col] }}</a>
+              {% else %}
+                <span>{{ chapter.topic[col] }}</span>
+              {% endif %}
+              {% if chapter.project %}
+                <span class="ml-project"><span aria-hidden="true">·</span>
+                {% if chapter.id == '01' and note %}
+                  <a href="/ml/01/reader.html{% if col == 1 %}?lang=en{% endif %}">{{ chapter.project[col] }}</a>
+                  <span data-last-try hidden></span>
+                {% else %}
+                  {{ chapter.project[col] }}
+                {% endif %}
+                </span>
+              {% endif %}
+            </div>
           </li>
         {% endfor %}
       </ol>

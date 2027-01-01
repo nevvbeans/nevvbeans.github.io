@@ -3,6 +3,21 @@
   const controls = page?.querySelector('.ml-scale');
   if (!controls) return;
   const key = 'ml-outline-size';
+  function showLastTry() {
+    const tag = page.querySelector('[data-last-try]');
+    if (!tag) return;
+    tag.hidden = true;
+    try {
+      const result = JSON.parse(localStorage.getItem('ml-reader-01-v1'));
+      if (!Number.isInteger(result?.score) || result.score < 0 || result.score > 100) return;
+      const en = document.documentElement.lang === 'en';
+      tag.textContent = (en ? 'Last run ' : '上次试跑 ') + result.score + '/100';
+      tag.hidden = false;
+    } catch {}
+  }
+  showLastTry();
+  window.addEventListener('pageshow', showLastTry);
+  window.addEventListener('storage', showLastTry);
   const levels = [90, 100, 110, 120, 130];
   let index = 1;
   try {
